@@ -1,14 +1,15 @@
 name: apply finalization patch
 
 on:
-  workflow_dispatch:
+  push:
+    branches:
+      - release/v0.3.0-draft03
 
 permissions:
   contents: write
 
 jobs:
   apply:
-    if: github.ref == 'refs/heads/release/v0.3.0-draft03'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
