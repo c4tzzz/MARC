@@ -18,17 +18,17 @@ jobs:
         with:
           ref: release/v0.3.0-draft03
 
-      - name: Apply finalization patch
+      - name: Apply and commit finalization patch
         run: |
+          if [ ! -d .github/finalization-patch ]; then
+            echo "Finalization patch already applied."
+            exit 0
+          fi
           cat .github/finalization-patch/part-* | base64 --decode | gzip --decompress > /tmp/marc-finalization.patch
-          git apply --index --whitespace=error-all /tmp/marc-finalization.patch
+          git apply --exclude=.github/workflows/test.yml --index --whitespace=error-all /tmp/marc-finalization.patch
           rm -rf .github/finalization-patch
-          rm .github/workflows/apply-finalization.yml
           git add -A
           git diff --cached --check
-
-      - name: Commit final repository state
-        run: |
           git config user.name "c4tz"
           git config user.email "180686837+c4tzzz@users.noreply.github.com"
           git commit -m "release: finalize draft-03 reference implementation"
