@@ -39,7 +39,7 @@ jobs:
           npm run test:schemas
 
       - name: Validate positive and negative examples
-        run: python -m pytest tests/test_valid_examples.py tests/test_invalid_examples.py
+        run: python -m pytest tests/test_valid_examples.py tests/test_invalid_examples.py tests/test_disclosure_examples.py
 
       - name: Run Python tests
         run: python -m pytest
@@ -51,7 +51,7 @@ jobs:
 
       - name: Run common vectors and require cross-language agreement
         run: |
-          python -m pytest tests/test_interoperability.py
+          python -m pytest tests/test_interoperability.py tests/test_disclosure_interoperability.py tests/test_a2a_lifecycle_profile.py
           npm run test:interop
 
       - name: Run integration examples

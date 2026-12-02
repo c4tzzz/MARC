@@ -1,0 +1,59 @@
+[
+  {
+    "name": "valid-disclosure-answer",
+    "record": {
+      "answer": "The documented behavior is supported.",
+      "confidence_band": "high",
+      "confidence_target": "answer",
+      "uncertainty_source": "missing_evidence",
+      "recommended_next_step": "review the cited sources",
+      "selected_action": "ANSWER"
+    },
+    "expected_valid": true,
+    "expected_errors": [],
+    "expected_warnings": []
+  },
+  {
+    "name": "valid-disclosure-clarify",
+    "record": {
+      "answer": "Which jurisdiction should I use?",
+      "confidence_band": "low",
+      "confidence_target": "direct_answer_suitability",
+      "uncertainty_source": "ambiguity",
+      "recommended_next_step": "provide the jurisdiction",
+      "selected_action": "CLARIFY"
+    },
+    "expected_valid": true,
+    "expected_errors": [],
+    "expected_warnings": []
+  },
+  {
+    "name": "valid-disclosure-without-action",
+    "record": {
+      "answer": "The next step is available.",
+      "confidence_band": "medium",
+      "confidence_target": "action_suitability",
+      "uncertainty_source": "capability_limit",
+      "recommended_next_step": "review the local policy"
+    },
+    "expected_valid": true,
+    "expected_errors": [],
+    "expected_warnings": []
+  },
+  {
+    "name": "invalid-disclosure-answer-confidence-target",
+    "record": {
+      "answer": "The result is available.",
+      "confidence_band": "high",
+      "confidence_target": "direct_answer_suitability",
+      "uncertainty_source": "missing_evidence",
+      "recommended_next_step": "review the supporting evidence",
+      "selected_action": "ANSWER"
+    },
+    "expected_valid": false,
+    "expected_errors": [
+      "confidence_target must be \"answer\" for ANSWER"
+    ],
+    "expected_warnings": []
+  }
+]

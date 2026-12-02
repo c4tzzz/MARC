@@ -1,21 +1,35 @@
-# MARC interoperability vectors
+# MARC interoperability artifacts
 
-[`vectors.json`](vectors.json) is the language-neutral compatibility contract for this repository. Each vector contains a MARC-Core record and the exact validity, error, and warning outcome expected from an implementation of `draft-c4tz-marc-02`.
+The artifacts in this directory are aligned with `draft-c4tz-marc-03`.
 
-[`expected-results.json`](expected-results.json) is a compact canonical output set. It is intentionally redundant: tools can compare their generated results without first transforming the input vectors.
+## MARC-Core vectors
 
-## Running the vectors
+- [`vectors.json`](vectors.json) contains the language-neutral inputs and
+  declared outcomes.
+- [`expected-results.json`](expected-results.json) contains the canonical compact
+  result set.
 
-Python:
+## MARC-Disclosure vectors
+
+- [`disclosure-vectors.json`](disclosure-vectors.json) contains valid and invalid
+  disclosure cases, including the `ANSWER` confidence-target rule.
+- [`disclosure-expected-results.json`](disclosure-expected-results.json) contains
+  the canonical compact results.
+
+## Carrier fixture
+
+[`a2a-marc-disclosure-lifecycle.json`](a2a-marc-disclosure-lifecycle.json) tests
+association across an A2A-style lifecycle. It is experimental and is not a
+formal A2A extension specification.
+
+## Run
 
 ```bash
-python -m pytest tests/test_interoperability.py
-```
-
-TypeScript and direct Python/TypeScript agreement check:
-
-```bash
+python -m pytest tests/test_interoperability.py \
+  tests/test_disclosure_interoperability.py \
+  tests/test_a2a_lifecycle_profile.py
 npm run test:interop
 ```
 
-An independent implementation should preserve error/warning classification. Exact English message matching is required by this repository's vectors to make regressions deterministic, but MARC itself does not standardize validator wording.
+Exact message text is a repository regression contract. MARC itself standardizes
+semantics and requirement levels, not validator wording.

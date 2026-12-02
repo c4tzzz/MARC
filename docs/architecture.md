@@ -1,35 +1,53 @@
 # Architecture
 
-MARC is currently an individual Internet-Draft with Intended Status: Informational. This repository implements `draft-c4tz-marc-02`; it is not a separate specification.
+This repository implements `draft-c4tz-marc-03`, an individual Internet-Draft
+with intended status Experimental. It is not a separate specification.
 
-## Processing model
+## Boundary of responsibility
+
+MARC starts **after** a host controller has assessed a decision point. The host
+is responsible for gathering context, applying policy, deriving any estimates,
+and selecting an action. MARC gives the resulting assertion a common shape.
 
 ```mermaid
 flowchart LR
-    R[Request] --> A[Assess capability]
-    A --> U[Attribute uncertainty]
-    U --> S[Select one action]
-    S --> C[MARC-Core]
-    C --> X[Execute or reassess]
-    X --> P[Project user-visible content]
+    R[Request and host context] --> H[Host controller]
+    H --> A[Assessment and policy]
+    A --> C[MARC-Core assertion]
+    C --> V[Validate]
+    V --> X[Execute, reassess, log, or carry]
+    C --> P[Project]
     P --> D[MARC-Disclosure]
+    D --> U[Receiver or user interface]
 ```
 
-At each decision point, a controller estimates pre-decision capability, scores every uncertainty class, selects exactly one primary source and action, identifies the confidence target, and emits MARC-Core. `RETRIEVE`, `TOOL`, and `DELIBERATE` return to assessment; implementations should bound those loops. A new `decision_id` and `parent_decision_id` can correlate the resulting records.
+The repository does not provide a confidence estimator, safety classifier,
+policy engine, transport, or task runtime.
 
-MARC-Disclosure is a lossy public projection. It retains content, the coarse confidence band and target, the primary uncertainty source, the recommended next step, and optionally the selected action. Numeric scores remain internal by default.
+## Decision lifecycle
 
-## Implementation boundaries
+At each decision point the controller can emit one MARC-Core record. A
+`RETRIEVE`, `TOOL`, or `DELIBERATE` action can lead to another decision point
+and another record. `decision_id` and `parent_decision_id`, or an equivalent
+carrier correlation mechanism, relate those records.
 
-The reference implementation has four deliberately small layers:
+Controllers that permit repeated transitions are responsible for enforcing the
+loop bounds or termination criteria required by the draft. A validator can
+check the shape of declared loop fields but cannot prove that execution stops.
 
-1. JSON Schemas validate the JSON encoding and the ANSWER MUST constraints that JSON Schema can express.
-2. Python and TypeScript validators implement deterministic structural errors and action/remediability warnings.
-3. Projection functions enforce the MARC-Core-to-MARC-Disclosure mapping.
-4. Common vectors verify that independent language implementations agree.
+## Repository layers
 
-The validators do not select an action or infer scores. Those are controller responsibilities. The integrations demonstrate boundaries, not production orchestration systems.
+1. JSON Schemas provide machine-readable structural validation aids.
+2. Python and TypeScript validators implement deterministic errors and the
+   supported recommendation-level warnings.
+3. Projection functions map a valid MARC-Core assertion to MARC-Disclosure.
+4. Common vectors require the two implementations to agree.
+5. Carrier fixtures test association with messages or artifacts without
+   defining a transport protocol.
 
 ## Extension handling
 
-Fields beginning with `x_` are accepted as private extensions. Other unknown fields are rejected by the repository's strict validators and schemas. Receivers can adopt a different local policy for unknown fields, but extensions must not change required MARC field semantics.
+Fields beginning with `x_` are accepted by the strict reference validators and
+schemas as private extensions. Other unknown fields are rejected by this
+reference profile. This repository behavior must not be interpreted as adding a
+normative requirement beyond the Internet-Draft.

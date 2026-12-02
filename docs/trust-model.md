@@ -1,18 +1,41 @@
 # Trust model
 
-MARC is currently an individual Internet-Draft with Intended Status: Informational.
+MARC is an individual Internet-Draft with intended status Experimental.
 
-> A MARC record is an assertion about a decision point. It is not proof that the selected action, confidence band, uncertainty source, confidence target, or answer is correct.
+> A MARC record is an assertion about a decision point. It is not proof that the
+> selected action, confidence band, uncertainty source, confidence target, or
+> answer is correct.
 
-A receiver must evaluate the relationship under which the record was produced. MARC identifies four useful trust contexts:
+## Trust contexts
 
 | Context | Meaning |
 | --- | --- |
-| `local` | The record is generated and consumed within one administrative domain. |
-| `delegated` | A component generates the record under the receiver's operational policy. |
-| `cross-domain` | The record arrives from another administrative domain. |
-| `attested` | External mechanisms bind the record to an authenticated emitter, request context, integrity-protected metadata, or equivalent provenance. |
+| `local` | Producer and receiver operate within one administrative domain. |
+| `delegated` | A component produces the assertion under the receiver's operational policy. |
+| `cross-domain` | The assertion arrives from another administrative domain. |
+| `attested` | External mechanisms bind it to an authenticated emitter and context. |
 
-Cross-domain deployments need mechanisms outside MARC for authentication, integrity, replay protection, request binding, and provenance. MARC itself does not implement these mechanisms. They belong to the carrier protocol or deployment environment.
+These contexts can overlap. Authentication establishes who sent an assertion;
+it does not establish that the assertion is calibrated or correct.
 
-Schema validity establishes only that a record has the expected JSON shape and mechanically testable relationships. It does not establish that scores are calibrated, a source attribution is honest, a policy was followed, or an answer is correct. Apply ordinary authorization, validation, provenance, and safety controls to downstream actions.
+## Delegated context
+
+MARC does not independently decide that a request concerns safety, law, policy,
+or a particular task domain. A host controller can rely on context from a
+policy engine, classifier, gateway, orchestration layer, or other component.
+The resulting MARC record therefore can carry a delegated assertion. A receiver
+must decide whether that delegation is acceptable under its own policy.
+
+## Carrier protections
+
+Cross-domain or automation-relevant use needs protections outside MARC for
+identity, authenticated integrity, confidentiality where appropriate, replay
+handling, request binding, and provenance. Object-level signing can be useful
+when a record is stored or forwarded separately from its protected carrier, but
+this repository does not define a signature format.
+
+A `recommended_next_step` is not an authorization grant. Receivers must retain
+their ordinary authorization, validation, provenance, and safety controls.
+
+Schema validity establishes only shape and mechanically testable relationships.
+Calibration and correctness must be evaluated separately.

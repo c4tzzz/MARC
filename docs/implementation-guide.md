@@ -1,44 +1,97 @@
 # Implementation guide
 
-This guide explains how to consume the reference artifacts for `draft-c4tz-marc-02`. The Internet-Draft remains the source of MARC semantics.
+This guide explains how to consume the reference artifacts for
+`draft-c4tz-marc-03`. The Internet-Draft remains the source of MARC semantics.
+
+## Prerequisite: a host controller
+
+MARC does not derive capability, uncertainty, safety, or confidence values. A
+producer needs a documented host method that supplies the context and the
+assertion. That method can involve a model, gateway, policy engine, evaluator,
+or orchestrator, but it is outside this repository.
+
+A component that only validates, projects, displays, or transports MARC does
+not need to calculate those values.
 
 ## Emit MARC-Core
 
-At every MARC decision point:
+At a MARC decision point:
 
-1. Set `marc_version` to `1.0`.
-2. Estimate `pre_capability` before final-answer commitment.
-3. include all five numeric uncertainty classes, each within `[0.0, 1.0]`;
-4. choose one non-`none` `primary_source` and, optionally, a `secondary_source`;
-5. choose the best available `remediability` and exactly one `selected_action`;
-6. assign a coarse `confidence_band` and state its `confidence_target`;
-7. include a concise, operational `recommended_next_step`;
-8. for `ANSWER`, include a non-null `post_answer_confidence` and use confidence target `answer`.
+1. set `marc_version` to `1.0`;
+2. estimate `pre_capability` before final-answer commitment;
+3. include all five numeric uncertainty classes in `[0.0, 1.0]`;
+4. choose one canonical `primary_source` and optional `secondary_source`;
+5. choose the best available `remediability` and one `selected_action`;
+6. assign `confidence_band` and its `confidence_target`;
+7. include a concise `recommended_next_step`; and
+8. for `ANSWER`, include non-null `post_answer_confidence` and set
+   `confidence_target` to `answer`.
 
-Do not normalize the five uncertainty scores into a probability distribution. The scores are not mutually exclusive and need not sum to one.
+The five uncertainty scores are salience or severity estimates, not mutually
+exclusive probabilities, and need not sum to one.
 
-The safety class is included in the uncertainty attribution object for operational convenience, but represents a control constraint rather than purely epistemic uncertainty. A controller must apply the governing safety, legal, or policy constraint when safety controls action selection.
+The `safety` class is a control constraint for operational convenience. MARC
+does not determine that a request is safety-related. The host environment must
+supply the relevant policy or classification context.
 
-## Errors and warnings
+## Validate
 
-`validate_core` / `validateCore` enforce required fields, types, bounds, enums, extension names, and the ANSWER MUST rules as errors. These action/remediability expectations are warnings:
+Python:
 
-| Action | Normally expected remediability |
-| --- | --- |
-| `CLARIFY` | `user_clarification` |
-| `RETRIEVE` | `retrieval` |
-| `TOOL` | `tool` |
-| `ESCALATE` | `human` |
-| `ABSTAIN` | `none` |
+```python
+from marc import validate_core, validate_disclosure
+```
 
-A valid result can therefore contain warnings. Deployments that intentionally depart from a SHOULD relationship should document their local policy condition.
+TypeScript:
 
-## Project disclosure
+```typescript
+import { validateCore, validateDisclosure } from "./typescript/dist/index.js";
+```
 
-Call `project_disclosure(core, content)` in Python or `projectDisclosure(core, content)` in TypeScript only after the action has user-visible content. For non-terminal `RETRIEVE`, `TOOL`, or `DELIBERATE` decisions, a UI can defer disclosure until reassessment selects a terminal visible action.
+Hard errors cover required fields, types, bounds, enums, strict extension names,
+and mechanically checkable cross-field rules. Supported action/remediability
+`SHOULD` relationships are returned as warnings.
 
-The default projection includes `selected_action`. Pass `include_selected_action=False` in Python or `{ includeSelectedAction: false }` in TypeScript to omit it. Numeric scores are never projected by these functions.
+For both MARC-Core and MARC-Disclosure, an exposed `selected_action: "ANSWER"`
+requires `confidence_target: "answer"`.
 
-## Deployment documentation
+## Project MARC-Disclosure
 
-Structural validation cannot establish operational conformance. A deployment claiming conformance should document score normalization, confidence-band thresholds, task-specific calibration, loop bounds, private extensions, disclosure wording, carrier mappings, trust context, and policies affecting abstention or escalation.
+Call `project_disclosure(core, content)` or `projectDisclosure(core, content)`
+after the selected action has user-visible content. The projection preserves:
+
+- user-visible content;
+- `confidence_band` and `confidence_target`;
+- `primary_source` as `uncertainty_source`;
+- `recommended_next_step`; and
+- optionally `selected_action`.
+
+It omits numeric capability, uncertainty, and answer-confidence values by
+default.
+
+For a non-terminal `RETRIEVE`, `TOOL`, or `DELIBERATE` decision, a deployment
+can defer user-facing disclosure until reassessment, while a carrier can still
+attach a disclosure to a status message when that mapping is documented.
+
+## Carry and receive
+
+A carrier mapping must preserve both field meaning and association with the
+intended decision, message, answer, or artifact. Delivery of the bytes alone is
+not sufficient.
+
+MARC does not supply authentication, authorization, integrity,
+confidentiality, replay protection, request binding, or provenance. Apply the
+carrier and local-policy protections appropriate to the trust boundary.
+
+## What structural validation cannot prove
+
+Validation does not establish that:
+
+- a score was calculated at the correct time;
+- a source attribution or action is correct;
+- a confidence band is calibrated;
+- a policy ran before action selection;
+- a control loop terminates; or
+- a receiver should trust or execute the recommendation.
+
+Those properties require operational evidence and evaluation.

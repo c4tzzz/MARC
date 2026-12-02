@@ -1,17 +1,25 @@
 # Contributing
 
-Contributions should improve implementability, validation, or independent interoperability for `draft-c4tz-marc-02`. This repository does not replace the Internet-Draft and must not silently introduce new MARC semantics.
+Contributions should improve implementability, validation, or independent
+interoperability for `draft-c4tz-marc-03`. This repository does not replace the
+Internet-Draft and must not silently introduce new MARC semantics.
 
-We explicitly welcome:
+We welcome:
 
-- alternative MARC validators;
-- agent framework integrations;
-- gateway integrations;
-- RAG integrations;
-- interoperability test results;
-- specification feedback.
+- independent validators and implementation reports;
+- carrier mappings and association tests;
+- gateway, agent-runtime, and evaluation integrations;
+- interoperability results;
+- reproducible specification feedback.
 
-Keep integrations small and vendor-neutral unless a real external project is reporting its own implementation. Classify normative MUST violations as errors and SHOULD deviations as warnings. If the draft is ambiguous, report the ambiguity instead of choosing a new normative rule in code.
+Keep integrations small and explicit about their boundary. In particular, do
+not present synthetic example scores as a MARC confidence-estimation method.
+MARC defines the representation; the host method that derives an assertion is a
+separate concern.
+
+Classify supported normative `MUST` violations as errors and supported `SHOULD`
+deviations as warnings. If the draft is ambiguous, report the ambiguity instead
+of inventing a new normative rule in code.
 
 ## Development
 
@@ -21,34 +29,32 @@ source .venv/bin/activate
 python -m pip install -e ".[dev]"
 npm ci
 python -m pytest
-npm test
 npm run build
+npm test
 ```
 
 Before opening a pull request:
 
-1. add or update common vectors for semantic behavior changes;
-2. keep Python and TypeScript result ordering and messages equivalent;
-3. validate every positive and negative example;
-4. update documentation when a public API or mapping changes;
-5. avoid claims of IETF endorsement, RFC status, or Internet Standard status.
+1. update the common vectors for validation behavior changes;
+2. keep Python, TypeScript, and JSON Schema behavior aligned where applicable;
+3. validate positive and negative examples;
+4. update public documentation and fixture versions;
+5. state which draft revision is implemented; and
+6. avoid claims of IETF, A2A, or other project endorsement.
 
 ## Independent implementations
 
-If you implement MARC independently, please open an issue or pull
-request containing:
+Use the **Implementation report** issue template and include:
 
-- implementation language/framework;
-- supported MARC profile;
-- interoperability test results;
+- implementation language or framework;
+- supported MARC profile and draft revision;
+- vector and carrier-association results;
+- independently developed versus shared validation logic; and
 - deviations or ambiguities discovered.
 
-Use the **Implementation report** issue template when possible. A result is useful even when some vectors fail: precise deviations help distinguish implementation defects from specification ambiguities.
-
-## Specification feedback
-
-Changes to MARC semantics belong in the Internet-Draft discussion. Repository issues may document an ambiguity and provide reproducible examples, but merged reference code should continue to identify the exact draft revision it implements.
+A failing vector can still provide useful specification evidence.
 
 ## Security reports
 
-Do not disclose suspected vulnerabilities in a public issue. Follow [SECURITY.md](SECURITY.md).
+Do not disclose suspected vulnerabilities in a public issue. Follow
+[SECURITY.md](SECURITY.md).

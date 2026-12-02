@@ -1,4 +1,4 @@
-"""Minimal, vendor-neutral MARC decision flow."""
+"""Synthetic host-controller boundary example; not a confidence estimator."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ from marc import project_disclosure, validate_core
 
 
 def assess(request: str) -> dict[str, Any]:
-    """Return an illustrative controller assessment for one request."""
+    """Return synthetic fixture values for one illustrative request."""
 
     is_ambiguous = "region" not in request.lower()
     if is_ambiguous:

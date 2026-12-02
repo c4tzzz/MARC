@@ -1,6 +1,7 @@
 # Mapping guide
 
-This guide maps `draft-c4tz-marc-02` semantics to the reference artifacts. It does not add MARC requirements.
+This guide maps `draft-c4tz-marc-03` semantics to the reference artifacts. It
+does not add MARC requirements.
 
 ## MARC-Core fields
 
@@ -14,22 +15,34 @@ This guide maps `draft-c4tz-marc-02` semantics to the reference artifacts. It do
 | `selected_action` | enum | required, case-sensitive |
 | `confidence_band` | enum | required: `low`, `medium`, or `high` |
 | `confidence_target` | enum | required |
-| `recommended_next_step` | string | required, 1–280 characters |
-| identifiers and loop fields | string/integer | optional; string and non-negative constraints |
+| `recommended_next_step` | string | required, 1–280 characters in the reference profile |
+| identifiers and loop fields | string/integer | optional; reference-profile limits apply |
 | `secondary_source` | enum or null | optional |
-| `post_answer_confidence` | number or null | optional except non-null for `ANSWER`; bounded when numeric |
+| `post_answer_confidence` | number or null | non-null for `ANSWER`; bounded when numeric |
+
+## MARC-Disclosure fields
+
+| Field | JSON form | Mechanical checks |
+| --- | --- | --- |
+| `answer` | string | required and non-empty |
+| `confidence_band` | enum | required |
+| `confidence_target` | enum | required |
+| `uncertainty_source` | enum | required |
+| `recommended_next_step` | string | required, 1–280 characters in the reference profile |
+| `selected_action` | enum | optional |
 
 ## Cross-field checks
 
-| Condition | Result |
+| Profile and condition | Result |
 | --- | --- |
-| `ANSWER` without non-null `post_answer_confidence` | error |
-| `ANSWER` with target other than `answer` | error |
-| action/remediability SHOULD mismatch | warning |
+| Core `ANSWER` without non-null `post_answer_confidence` | error |
+| Core `ANSWER` with target other than `answer` | error |
+| Disclosure exposing `ANSWER` with target other than `answer` | error |
+| Core action/remediability recommendation mismatch | warning |
 
-## Disclosure projection
+## Projection
 
-| MARC-Disclosure | Source |
+| MARC-Disclosure | MARC-Core source |
 | --- | --- |
 | `answer` | user-visible content associated with the selected action |
 | `confidence_band` | `confidence_band` |
@@ -38,19 +51,12 @@ This guide maps `draft-c4tz-marc-02` semantics to the reference artifacts. It do
 | `recommended_next_step` | `recommended_next_step` |
 | `selected_action` | `selected_action`, when exposed |
 
-Numeric `pre_capability`, uncertainty scores, and `post_answer_confidence` are deliberately excluded from the default projection.
+Numeric `pre_capability`, uncertainty scores, and `post_answer_confidence` are
+excluded from the default projection.
 
-## Semantics that are not mechanically provable
+## Semantics not mechanically provable
 
-Some draft requirements depend on behavior or deployment evidence rather than record shape:
-
-- whether a score was actually computed before or after answer commitment;
-- whether the chosen primary source is the most operationally relevant one;
-- whether governing safety, legal, or policy constraints ran before other selection logic;
-- whether confidence-band thresholds are calibrated, monotonic, non-overlapping, and documented;
-- whether retrieval, tool use, or deliberation has effective cost, time, or iteration bounds;
-- whether a recommended next step is genuinely concise and operational rather than merely a non-empty string;
-- whether identity, integrity, replay, binding, and provenance controls are effective;
-- whether the visible disclosure creates misuse, overreliance, or human-factors risk.
-
-Schemas and validators can check declarations about these properties, but cannot prove the underlying controller behavior. Implementers need tests, calibration evidence, policy review, and carrier-layer controls outside MARC.
+Schemas and validators cannot prove the timing or quality of estimates, action
+correctness, policy ordering, calibration, loop termination, authenticity,
+provenance, or human-factors effects. Those require deployment evidence outside
+MARC.

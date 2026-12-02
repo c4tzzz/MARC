@@ -1,0 +1,8 @@
+{
+  "answer": "Which jurisdiction and date range should I use?",
+  "confidence_band": "low",
+  "confidence_target": "direct_answer_suitability",
+  "uncertainty_source": "ambiguity",
+  "recommended_next_step": "provide the jurisdiction and date range",
+  "selected_action": "CLARIFY"
+}

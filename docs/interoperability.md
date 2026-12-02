@@ -1,39 +1,45 @@
 # Interoperability
 
-MARC interoperability means preserving field and action semantics even when implementations use different scoring, controller, storage, or transport internals.
+MARC interoperability means preserving field semantics and object association
+even when implementations use different controller, scoring, storage, or
+transport internals.
 
-## Test contract
+## Validation contracts
 
-[`../interoperability/vectors.json`](../interoperability/vectors.json) is the shared input. Each entry declares:
+The repository provides two language-neutral vector sets:
 
-```json
-{
-  "name": "valid-answer",
-  "record": {},
-  "expected_valid": true,
-  "expected_errors": [],
-  "expected_warnings": []
-}
-```
+- [`../interoperability/vectors.json`](../interoperability/vectors.json) for
+  MARC-Core; and
+- [`../interoperability/disclosure-vectors.json`](../interoperability/disclosure-vectors.json)
+  for MARC-Disclosure.
 
-The corpus covers every canonical action, invalid ANSWER confidence states, `primary_source: none`, an out-of-range score, an unknown enum value, and a SHOULD-level warning.
+Each vector declares the record, validity, errors, and warnings expected from
+the reference implementations. Exact English messages are a repository
+regression contract, not protocol semantics; an independent implementation can
+use different wording while preserving validity and requirement level.
+
+## Carrier association fixture
+
+[`../interoperability/a2a-marc-disclosure-lifecycle.json`](../interoperability/a2a-marc-disclosure-lifecycle.json)
+provides one experimental A2A-style lifecycle. It checks that `CLARIFY` and
+`RETRIEVE` remain attached to their Messages and that the terminal `ANSWER`
+remains attached to the Artifact. It is not a formal A2A extension.
 
 ## Testing another implementation
 
-1. Parse every record without preprocessing its values.
-2. Produce a validity boolean plus separate error and warning lists.
-3. Compare the result class against each vector.
-4. Compare disclosure projection for the source fields described in the mapping guide.
-5. Record the implementation version, language, passed vectors, and deviations.
-6. Submit the result with the GitHub implementation-report template.
+1. Parse each vector without rewriting its values.
+2. Validate the appropriate MARC profile.
+3. Preserve error and warning classification.
+4. Test Core-to-Disclosure projection when implemented.
+5. For a carrier mapping, verify the target object as well as payload delivery.
+6. Report the draft revision, implementation version, tested functions, and
+   deviations.
 
-Exact validator message text is a repository-level regression contract, not a MARC protocol requirement. An independent implementation can use different wording while matching the expected validity and MUST/SHOULD classification; report message-only differences as such.
-
-## Built-in agreement check
+## Built-in checks
 
 ```bash
-python -m pytest tests/test_interoperability.py
+python -m pytest tests/test_interoperability.py \
+  tests/test_disclosure_interoperability.py \
+  tests/test_a2a_lifecycle_profile.py
 npm run test:interop
 ```
-
-The TypeScript interoperability test evaluates the TypeScript validator, invokes the Python validator over the same vector file, and requires the two structured result sets to match exactly. CI fails on a disagreement.

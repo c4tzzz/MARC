@@ -175,7 +175,7 @@ def _validate_unknown_fields(
 
 
 def validate_core(record: object) -> ValidationResult:
-    """Validate a MARC-Core record using draft-c4tz-marc-02 semantics."""
+    """Validate a MARC-Core record using draft-c4tz-marc-03 semantics."""
 
     data = _mapping(record)
     if data is None:
@@ -249,7 +249,7 @@ def validate_core(record: object) -> ValidationResult:
 
 
 def validate_disclosure(record: object) -> ValidationResult:
-    """Validate a MARC-Disclosure object using draft-c4tz-marc-02 semantics."""
+    """Validate a MARC-Disclosure object using draft-c4tz-marc-03 semantics."""
 
     data = _mapping(record)
     if data is None:
@@ -267,4 +267,11 @@ def validate_disclosure(record: object) -> ValidationResult:
     _validate_string(data, "recommended_next_step", errors, maximum=280)
     _validate_enum(data, "selected_action", SELECTED_ACTIONS, errors)
     _validate_unknown_fields(data, DISCLOSURE_FIELDS, errors)
+
+    if (
+        data.get("selected_action") == "ANSWER"
+        and data.get("confidence_target") != "answer"
+    ):
+        errors.append('confidence_target must be "answer" for ANSWER')
+
     return ValidationResult(tuple(errors))

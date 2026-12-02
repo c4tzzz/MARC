@@ -1,0 +1,68 @@
+{
+  "fixture_version": "1.0",
+  "profile": "experimental-marc-disclosure-over-a2a",
+  "status": "experimental",
+  "description": "Association test for MARC-Disclosure across an A2A-style lifecycle. This is not a formal A2A extension specification.",
+  "task": {
+    "id": "task-001",
+    "marc_disclosure": null
+  },
+  "objects": [
+    {
+      "id": "message-clarify",
+      "carrier_object": "Message",
+      "carrier_role": "clarification",
+      "marc_disclosure": {
+        "answer": "Which jurisdiction should I use?",
+        "confidence_band": "low",
+        "confidence_target": "direct_answer_suitability",
+        "uncertainty_source": "ambiguity",
+        "recommended_next_step": "provide the jurisdiction",
+        "selected_action": "CLARIFY"
+      }
+    },
+    {
+      "id": "message-retrieve",
+      "carrier_object": "Message",
+      "carrier_role": "retrieval_status",
+      "marc_disclosure": {
+        "answer": "Retrieving current authoritative evidence.",
+        "confidence_band": "low",
+        "confidence_target": "direct_answer_suitability",
+        "uncertainty_source": "missing_evidence",
+        "recommended_next_step": "retrieve current authoritative evidence",
+        "selected_action": "RETRIEVE"
+      }
+    },
+    {
+      "id": "artifact-answer",
+      "carrier_object": "Artifact",
+      "carrier_role": "final_result",
+      "marc_disclosure": {
+        "answer": "Retrieved authority supports the answer under the stated scope.",
+        "confidence_band": "high",
+        "confidence_target": "answer",
+        "uncertainty_source": "missing_evidence",
+        "recommended_next_step": "review the cited authority",
+        "selected_action": "ANSWER"
+      }
+    }
+  ],
+  "expected_associations": [
+    {
+      "object_id": "message-clarify",
+      "carrier_object": "Message",
+      "selected_action": "CLARIFY"
+    },
+    {
+      "object_id": "message-retrieve",
+      "carrier_object": "Message",
+      "selected_action": "RETRIEVE"
+    },
+    {
+      "object_id": "artifact-answer",
+      "carrier_object": "Artifact",
+      "selected_action": "ANSWER"
+    }
+  ]
+}
