@@ -55,5 +55,22 @@
       "confidence_target must be \"answer\" for ANSWER"
     ],
     "expected_warnings": []
+  },
+  {
+    "name": "valid-disclosure-unprefixed-extension-warning",
+    "record": {
+      "answer": "The documented behavior is supported.",
+      "confidence_band": "high",
+      "confidence_target": "answer",
+      "uncertainty_source": "missing_evidence",
+      "recommended_next_step": "review the cited sources",
+      "selected_action": "ANSWER",
+      "vendor_context": "example"
+    },
+    "expected_valid": true,
+    "expected_errors": [],
+    "expected_warnings": [
+      "extension field should use the \"x_\" prefix: vendor_context"
+    ]
   }
 ]

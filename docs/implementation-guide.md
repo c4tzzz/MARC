@@ -10,8 +10,8 @@ producer needs a documented host method that supplies the context and the
 assertion. That method can involve a model, gateway, policy engine, evaluator,
 or orchestrator, but it is outside this repository.
 
-A component that only validates, projects, displays, or transports MARC does
-not need to calculate those values.
+A component that only validates, projects, displays, evaluates, or transports
+MARC does not need to calculate those values.
 
 ## Emit MARC-Core
 
@@ -27,7 +27,7 @@ At a MARC decision point:
 8. for `ANSWER`, include non-null `post_answer_confidence` and set
    `confidence_target` to `answer`.
 
-The five uncertainty scores are salience or severity estimates, not mutually
+The uncertainty scores are salience or severity estimates, not mutually
 exclusive probabilities, and need not sum to one.
 
 The `safety` class is a control constraint for operational convenience. MARC
@@ -40,20 +40,27 @@ Python:
 
 ```python
 from marc import validate_core, validate_disclosure
+
+result = validate_core(record)
+strict_result = validate_core(record, strict=True)
 ```
 
 TypeScript:
 
 ```typescript
 import { validateCore, validateDisclosure } from "./typescript/dist/index.js";
+
+const result = validateCore(record);
+const strictResult = validateCore(record, { strict: true });
 ```
 
-Hard errors cover required fields, types, bounds, enums, strict extension names,
-and mechanically checkable cross-field rules. Supported action/remediability
-`SHOULD` relationships are returned as warnings.
+Default validation enforces mechanically checkable normative constraints.
+Unknown private extensions are accepted; missing the recommended `x_` prefix is
+a warning. Strict mode turns that local policy and the reference size limits
+into errors.
 
-For both MARC-Core and MARC-Disclosure, an exposed `selected_action: "ANSWER"`
-requires `confidence_target: "answer"`.
+For both MARC-Core and MARC-Disclosure, an exposed
+`selected_action: "ANSWER"` requires `confidence_target: "answer"`.
 
 ## Project MARC-Disclosure
 
@@ -76,12 +83,19 @@ attach a disclosure to a status message when that mapping is documented.
 ## Carry and receive
 
 A carrier mapping must preserve both field meaning and association with the
-intended decision, message, answer, or artifact. Delivery of the bytes alone is
-not sufficient.
+intended decision, message, answer, or artifact. Delivery of bytes alone is not
+sufficient. Follow [receiver processing](receiver-processing.md) for missing,
+invalid, unsupported-version, extension, and local-policy cases.
 
 MARC does not supply authentication, authorization, integrity,
 confidentiality, replay protection, request binding, or provenance. Apply the
 carrier and local-policy protections appropriate to the trust boundary.
+
+## Evaluate declared confidence
+
+Use `marc evaluate` with an external observation dataset when comparing
+confidence bands with observed outcomes. See [evaluation.md](evaluation.md).
+The evaluator reports sample behavior; it does not certify calibration.
 
 ## What structural validation cannot prove
 

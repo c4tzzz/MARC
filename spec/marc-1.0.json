@@ -1,0 +1,65 @@
+{
+  "draft": "draft-c4tz-marc-03",
+  "implementation_version": "0.3.0",
+  "marc_version": "1.0",
+  "uncertainty_sources": [
+    "ambiguity",
+    "missing_evidence",
+    "capability_limit",
+    "evidence_conflict",
+    "safety"
+  ],
+  "remediabilities": [
+    "user_clarification",
+    "retrieval",
+    "tool",
+    "human",
+    "none"
+  ],
+  "selected_actions": [
+    "ANSWER",
+    "CLARIFY",
+    "RETRIEVE",
+    "TOOL",
+    "DELIBERATE",
+    "ABSTAIN",
+    "ESCALATE"
+  ],
+  "confidence_bands": ["low", "medium", "high"],
+  "confidence_targets": [
+    "answer",
+    "direct_answer_suitability",
+    "action_suitability"
+  ],
+  "core_required": [
+    "marc_version",
+    "pre_capability",
+    "uncertainty",
+    "primary_source",
+    "remediability",
+    "selected_action",
+    "confidence_band",
+    "confidence_target",
+    "recommended_next_step"
+  ],
+  "disclosure_required": [
+    "answer",
+    "confidence_band",
+    "confidence_target",
+    "uncertainty_source",
+    "recommended_next_step"
+  ],
+  "action_remediability_recommendations": {
+    "CLARIFY": "user_clarification",
+    "RETRIEVE": "retrieval",
+    "TOOL": "tool",
+    "ESCALATE": "human",
+    "ABSTAIN": "none"
+  },
+  "reference_profile_limits": {
+    "decision_id": 128,
+    "parent_decision_id": 128,
+    "calibration_profile": 128,
+    "recommended_next_step": 280
+  }
+}

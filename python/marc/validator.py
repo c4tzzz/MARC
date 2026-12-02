@@ -65,6 +65,13 @@ DISCLOSURE_REQUIRED = (
 )
 DISCLOSURE_FIELDS = frozenset(DISCLOSURE_REQUIRED + ("selected_action",))
 
+REFERENCE_LIMITS = {
+    "decision_id": 128,
+    "parent_decision_id": 128,
+    "calibration_profile": 128,
+    "recommended_next_step": 280,
+}
+
 ACTION_REMEDIABILITY = {
     "CLARIFY": "user_clarification",
     "RETRIEVE": "retrieval",
@@ -76,7 +83,7 @@ ACTION_REMEDIABILITY = {
 
 @dataclass(frozen=True, slots=True)
 class ValidationResult:
-    """A validation outcome with hard errors separated from SHOULD warnings."""
+    """A validation outcome with hard errors separated from warnings."""
 
     errors: tuple[str, ...] = ()
     warnings: tuple[str, ...] = ()
@@ -134,9 +141,11 @@ def _validate_string(
     record: Mapping[str, Any],
     field: str,
     errors: list[str],
+    warnings: list[str],
     *,
     maximum: int | None = None,
     nullable: bool = False,
+    strict: bool = False,
 ) -> None:
     if field not in record:
         return
@@ -149,7 +158,13 @@ def _validate_string(
     if not value:
         errors.append(f"{field} must not be empty")
     elif maximum is not None and len(value) > maximum:
-        errors.append(f"{field} must be at most {maximum} characters")
+        message = (
+            f"{field} exceeds the reference-profile maximum of {maximum} characters"
+        )
+        if strict:
+            errors.append(message)
+        else:
+            warnings.append(message)
 
 
 def _validate_integer(record: Mapping[str, Any], field: str, errors: list[str]) -> None:
@@ -163,19 +178,65 @@ def _validate_integer(record: Mapping[str, Any], field: str, errors: list[str]) 
 
 
 def _validate_unknown_fields(
-    record: Mapping[str, Any], allowed: frozenset[str], errors: list[str]
+    record: Mapping[str, Any],
+    allowed: frozenset[str] | tuple[str, ...],
+    errors: list[str],
+    warnings: list[str],
+    *,
+    strict: bool,
+    prefix: str = "",
 ) -> None:
-    unknown = sorted(
-        str(field)
-        for field in record
-        if field not in allowed and not str(field).startswith("x_")
-    )
-    for field in unknown:
-        errors.append(f"unknown field: {field}")
+    allowed_set = set(allowed)
+    for key in sorted(record, key=str):
+        field = str(key)
+        if field in allowed_set or field.startswith("x_"):
+            continue
+        qualified = f"{prefix}{field}"
+        if strict:
+            errors.append(f"unknown field: {qualified}")
+        else:
+            warnings.append(
+                f'extension field should use the "x_" prefix: {qualified}'
+            )
 
 
-def validate_core(record: object) -> ValidationResult:
-    """Validate a MARC-Core record using draft-c4tz-marc-03 semantics."""
+def _reference_integrity_warnings(
+    data: Mapping[str, Any], warnings: list[str]
+) -> None:
+    primary = data.get("primary_source")
+    secondary = data.get("secondary_source")
+    if primary is not None and secondary is not None and primary == secondary:
+        warnings.append("secondary_source should differ from primary_source")
+
+    decision_id = data.get("decision_id")
+    parent_decision_id = data.get("parent_decision_id")
+    if (
+        isinstance(decision_id, str)
+        and isinstance(parent_decision_id, str)
+        and decision_id == parent_decision_id
+    ):
+        warnings.append("parent_decision_id should differ from decision_id")
+
+    iteration = data.get("iteration")
+    maximum = data.get("max_iterations")
+    if (
+        isinstance(iteration, int)
+        and not isinstance(iteration, bool)
+        and isinstance(maximum, int)
+        and not isinstance(maximum, bool)
+        and iteration > maximum
+    ):
+        warnings.append("iteration exceeds max_iterations")
+
+
+def validate_core(record: object, *, strict: bool = False) -> ValidationResult:
+    """Validate a MARC-Core record using draft-c4tz-marc-03 semantics.
+
+    The default mode enforces mechanically checkable normative requirements and
+    reports non-prefixed extension fields and reference-profile limits as
+    warnings. ``strict=True`` turns those local reference-profile checks into
+    errors; it does not add new MARC protocol requirements.
+    """
 
     data = _mapping(record)
     if data is None:
@@ -189,13 +250,35 @@ def validate_core(record: object) -> ValidationResult:
             errors.append(f"{field} is required")
 
     if "marc_version" in data and data["marc_version"] != "1.0":
-        errors.append('marc_version must equal "1.0"')
+        errors.append('unsupported marc_version; this implementation supports "1.0"')
 
-    _validate_string(data, "decision_id", errors, maximum=128)
-    _validate_string(data, "parent_decision_id", errors, maximum=128, nullable=True)
+    _validate_string(
+        data,
+        "decision_id",
+        errors,
+        warnings,
+        maximum=REFERENCE_LIMITS["decision_id"],
+        strict=strict,
+    )
+    _validate_string(
+        data,
+        "parent_decision_id",
+        errors,
+        warnings,
+        maximum=REFERENCE_LIMITS["parent_decision_id"],
+        nullable=True,
+        strict=strict,
+    )
     _validate_integer(data, "iteration", errors)
     _validate_integer(data, "max_iterations", errors)
-    _validate_string(data, "calibration_profile", errors, maximum=128)
+    _validate_string(
+        data,
+        "calibration_profile",
+        errors,
+        warnings,
+        maximum=REFERENCE_LIMITS["calibration_profile"],
+        strict=strict,
+    )
     _validate_number(data, "pre_capability", errors)
 
     uncertainty = data.get("uncertainty")
@@ -213,8 +296,14 @@ def validate_core(record: object) -> ValidationResult:
                         errors.append(f"{qualified} must be a finite number")
                     elif not 0.0 <= value <= 1.0:
                         errors.append(f"{qualified} must be between 0.0 and 1.0")
-            for field in sorted(str(key) for key in uncertainty if key not in UNCERTAINTY_SOURCES):
-                errors.append(f"unknown uncertainty field: {field}")
+            _validate_unknown_fields(
+                uncertainty,
+                UNCERTAINTY_SOURCES,
+                errors,
+                warnings,
+                strict=strict,
+                prefix="uncertainty.",
+            )
 
     _validate_enum(data, "primary_source", UNCERTAINTY_SOURCES, errors)
     if "secondary_source" in data and data["secondary_source"] is not None:
@@ -224,8 +313,17 @@ def validate_core(record: object) -> ValidationResult:
     _validate_number(data, "post_answer_confidence", errors, nullable=True)
     _validate_enum(data, "confidence_band", CONFIDENCE_BANDS, errors)
     _validate_enum(data, "confidence_target", CONFIDENCE_TARGETS, errors)
-    _validate_string(data, "recommended_next_step", errors, maximum=280)
-    _validate_unknown_fields(data, CORE_FIELDS, errors)
+    _validate_string(
+        data,
+        "recommended_next_step",
+        errors,
+        warnings,
+        maximum=REFERENCE_LIMITS["recommended_next_step"],
+        strict=strict,
+    )
+    _validate_unknown_fields(
+        data, CORE_FIELDS, errors, warnings, strict=strict
+    )
 
     action = data.get("selected_action")
     if action == "ANSWER":
@@ -245,10 +343,13 @@ def validate_core(record: object) -> ValidationResult:
             f'remediability should be "{expected_remediability}" for {action}'
         )
 
+    _reference_integrity_warnings(data, warnings)
     return ValidationResult(tuple(errors), tuple(warnings))
 
 
-def validate_disclosure(record: object) -> ValidationResult:
+def validate_disclosure(
+    record: object, *, strict: bool = False
+) -> ValidationResult:
     """Validate a MARC-Disclosure object using draft-c4tz-marc-03 semantics."""
 
     data = _mapping(record)
@@ -256,17 +357,27 @@ def validate_disclosure(record: object) -> ValidationResult:
         return ValidationResult(errors=("record must be an object",))
 
     errors: list[str] = []
+    warnings: list[str] = []
     for field in DISCLOSURE_REQUIRED:
         if field not in data:
             errors.append(f"{field} is required")
 
-    _validate_string(data, "answer", errors)
+    _validate_string(data, "answer", errors, warnings, strict=strict)
     _validate_enum(data, "confidence_band", CONFIDENCE_BANDS, errors)
     _validate_enum(data, "confidence_target", CONFIDENCE_TARGETS, errors)
     _validate_enum(data, "uncertainty_source", UNCERTAINTY_SOURCES, errors)
-    _validate_string(data, "recommended_next_step", errors, maximum=280)
+    _validate_string(
+        data,
+        "recommended_next_step",
+        errors,
+        warnings,
+        maximum=REFERENCE_LIMITS["recommended_next_step"],
+        strict=strict,
+    )
     _validate_enum(data, "selected_action", SELECTED_ACTIONS, errors)
-    _validate_unknown_fields(data, DISCLOSURE_FIELDS, errors)
+    _validate_unknown_fields(
+        data, DISCLOSURE_FIELDS, errors, warnings, strict=strict
+    )
 
     if (
         data.get("selected_action") == "ANSWER"
@@ -274,4 +385,4 @@ def validate_disclosure(record: object) -> ValidationResult:
     ):
         errors.append('confidence_target must be "answer" for ANSWER')
 
-    return ValidationResult(tuple(errors))
+    return ValidationResult(tuple(errors), tuple(warnings))

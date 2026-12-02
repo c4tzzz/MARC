@@ -18,38 +18,66 @@
     },
     "confidence_band": {
       "type": "string",
-      "enum": ["low", "medium", "high"]
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ]
     },
     "confidence_target": {
       "type": "string",
-      "enum": ["answer", "direct_answer_suitability", "action_suitability"]
+      "enum": [
+        "answer",
+        "direct_answer_suitability",
+        "action_suitability"
+      ]
     },
     "uncertainty_source": {
       "type": "string",
-      "enum": ["ambiguity", "missing_evidence", "capability_limit", "evidence_conflict", "safety"]
+      "enum": [
+        "ambiguity",
+        "missing_evidence",
+        "capability_limit",
+        "evidence_conflict",
+        "safety"
+      ]
     },
     "recommended_next_step": {
       "type": "string",
-      "minLength": 1,
-      "maxLength": 280
+      "minLength": 1
     },
     "selected_action": {
       "type": "string",
-      "enum": ["ANSWER", "CLARIFY", "RETRIEVE", "TOOL", "DELIBERATE", "ABSTAIN", "ESCALATE"]
+      "enum": [
+        "ANSWER",
+        "CLARIFY",
+        "RETRIEVE",
+        "TOOL",
+        "DELIBERATE",
+        "ABSTAIN",
+        "ESCALATE"
+      ]
     }
   },
-  "patternProperties": {
-    "^x_": {}
-  },
-  "additionalProperties": false,
+  "additionalProperties": true,
   "allOf": [
     {
       "if": {
-        "required": ["selected_action"],
-        "properties": { "selected_action": { "const": "ANSWER" } }
+        "required": [
+          "selected_action"
+        ],
+        "properties": {
+          "selected_action": {
+            "const": "ANSWER"
+          }
+        }
       },
       "then": {
-        "properties": { "confidence_target": { "const": "answer" } }
+        "properties": {
+          "confidence_target": {
+            "const": "answer"
+          }
+        }
       }
     }
   ]

@@ -52,15 +52,40 @@ def test_should_mismatch_is_warning_not_error(
     assert result.warnings == (warning,)
 
 
-def test_private_extensions_are_accepted() -> None:
+def test_private_x_extension_is_accepted_without_warning() -> None:
     record = load_example("answer.json")
     record["x_deployment_trace"] = {"opaque": True}
-    assert validate_core(record).valid
+    result = validate_core(record)
+    assert result.valid
+    assert result.warnings == ()
 
 
-def test_unknown_standard_field_is_rejected() -> None:
+def test_non_prefixed_extension_is_warning_by_default_and_error_in_strict_mode() -> None:
     record = copy.deepcopy(load_example("answer.json"))
     record["future_field"] = True
+
+    default = validate_core(record)
+    assert default.valid
+    assert default.warnings == (
+        'extension field should use the "x_" prefix: future_field',
+    )
+
+    strict = validate_core(record, strict=True)
+    assert not strict.valid
+    assert "unknown field: future_field" in strict.errors
+
+
+def test_reference_integrity_conditions_are_warnings_not_new_protocol_errors() -> None:
+    record = load_example("answer.json")
+    record["secondary_source"] = record["primary_source"]
+    record["parent_decision_id"] = record["decision_id"]
+    record["iteration"] = 4
+    record["max_iterations"] = 2
+
     result = validate_core(record)
-    assert not result.valid
-    assert "unknown field: future_field" in result.errors
+    assert result.valid
+    assert result.warnings == (
+        "secondary_source should differ from primary_source",
+        "parent_decision_id should differ from decision_id",
+        "iteration exceeds max_iterations",
+    )

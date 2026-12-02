@@ -1,4 +1,4 @@
-"""Command-line interface for validating and projecting MARC JSON records."""
+"""Command-line interface for MARC validation, projection, and evaluation."""
 
 from __future__ import annotations
 
@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any, Sequence
 
 from .disclosure import project_disclosure
+from .evaluation import EvaluationResult, evaluate_observations
 from .validator import ValidationResult, validate_core, validate_disclosure
 
 _CORE_MARKERS = frozenset(
@@ -27,7 +28,7 @@ _DISCLOSURE_MARKERS = frozenset({"answer", "uncertainty_source"})
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="marc",
-        description="Validate MARC records and project MARC-Core to MARC-Disclosure",
+        description="Validate, project, and evaluate MARC JSON records",
     )
     subparsers = parser.add_subparsers(dest="command", required=True)
 
@@ -38,6 +39,11 @@ def _parser() -> argparse.ArgumentParser:
         choices=("auto", "core", "disclosure"),
         default="auto",
         help="record profile (default: infer from fields)",
+    )
+    validate.add_argument(
+        "--strict",
+        action="store_true",
+        help="apply the repository's local strict reference profile",
     )
     validate.add_argument(
         "--json", action="store_true", help="emit the structured validation result"
@@ -58,6 +64,27 @@ def _parser() -> argparse.ArgumentParser:
         "--omit-selected-action",
         action="store_true",
         help="omit the optional selected_action field",
+    )
+    project.add_argument(
+        "--strict",
+        action="store_true",
+        help="apply the repository's local strict reference profile",
+    )
+
+    evaluate = subparsers.add_parser(
+        "evaluate",
+        help="summarize observed outcomes for MARC confidence bands",
+    )
+    evaluate.add_argument(
+        "path", type=Path, help="path to a MARC evaluation observation dataset"
+    )
+    evaluate.add_argument(
+        "--strict",
+        action="store_true",
+        help="strictly validate disclosures contained in the dataset",
+    )
+    evaluate.add_argument(
+        "--json", action="store_true", help="emit the structured evaluation result"
     )
     return parser
 
@@ -81,17 +108,17 @@ def _infer_profile(record: object) -> str | None:
     return None
 
 
-def _validate(record: object, profile: str) -> ValidationResult:
+def _validate(record: object, profile: str, *, strict: bool) -> ValidationResult:
     if profile == "core":
-        return validate_core(record)
+        return validate_core(record, strict=strict)
     if profile == "disclosure":
-        return validate_disclosure(record)
+        return validate_disclosure(record, strict=strict)
 
     inferred = _infer_profile(record)
     if inferred == "core":
-        return validate_core(record)
+        return validate_core(record, strict=strict)
     if inferred == "disclosure":
-        return validate_disclosure(record)
+        return validate_disclosure(record, strict=strict)
     if not isinstance(record, dict):
         return ValidationResult(errors=("record must be an object",))
     return ValidationResult(
@@ -101,7 +128,7 @@ def _validate(record: object, profile: str) -> ValidationResult:
     )
 
 
-def _print_human(result: ValidationResult) -> None:
+def _print_validation(result: ValidationResult) -> None:
     print("VALID" if result.valid else "INVALID")
     if result.errors:
         for error in result.errors:
@@ -110,6 +137,25 @@ def _print_human(result: ValidationResult) -> None:
         print("WARNINGS")
         for warning in result.warnings:
             print(f"- {warning}")
+
+
+def _print_evaluation(result: EvaluationResult) -> None:
+    print("VALID DATASET" if result.valid else "INVALID DATASET")
+    for error in result.errors:
+        print(f"- {error}")
+    for group in result.groups:
+        rate = float(group["observed_success_rate"])
+        print(
+            f'{group["confidence_target"]} / {group["confidence_band"]}: '
+            f'{group["successful"]}/{group["observations"]} '
+            f"({rate:.3f})"
+        )
+    for item in result.monotonicity:
+        if item["complete"]:
+            print(
+                f'{item["confidence_target"]} monotonic: '
+                f'{str(item["non_decreasing"]).lower()}'
+            )
 
 
 def _read_answer(args: argparse.Namespace) -> str:
@@ -130,11 +176,19 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 2
 
     if args.command == "validate":
-        result = _validate(record, args.profile)
+        result = _validate(record, args.profile, strict=args.strict)
         if args.json:
             print(json.dumps(result.as_dict(), indent=2))
         else:
-            _print_human(result)
+            _print_validation(result)
+        return 0 if result.valid else 1
+
+    if args.command == "evaluate":
+        result = evaluate_observations(record, strict=args.strict)
+        if args.json:
+            print(json.dumps(result.as_dict(), indent=2))
+        else:
+            _print_evaluation(result)
         return 0 if result.valid else 1
 
     try:
@@ -143,6 +197,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             record,
             answer,
             include_selected_action=not args.omit_selected_action,
+            strict=args.strict,
         )
     except (OSError, ValueError) as error:
         print(f"ERROR: {error}", file=sys.stderr)

@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "observations.schema.json",
+  "title": "MARC evaluation observation dataset",
+  "description": "Experimental protocol-neutral dataset for comparing declared MARC confidence bands with observed outcomes.",
+  "type": "object",
+  "required": [
+    "dataset_version",
+    "producer_id",
+    "task_family",
+    "calibration_profile",
+    "observations"
+  ],
+  "properties": {
+    "dataset_version": { "const": "1.0" },
+    "producer_id": { "type": "string", "minLength": 1 },
+    "task_family": { "type": "string", "minLength": 1 },
+    "calibration_profile": { "type": "string", "minLength": 1 },
+    "observations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["observation_id", "disclosure", "observed_outcome"],
+        "properties": {
+          "observation_id": { "type": "string", "minLength": 1 },
+          "disclosure": { "$ref": "../schemas/marc-disclosure.schema.json" },
+          "observed_outcome": {
+            "type": "object",
+            "required": ["target", "successful"],
+            "properties": {
+              "target": {
+                "enum": [
+                  "answer",
+                  "direct_answer_suitability",
+                  "action_suitability"
+                ]
+              },
+              "successful": { "type": "boolean" }
+            },
+            "additionalProperties": false
+          },
+          "association": {
+            "type": "object",
+            "required": ["object_type", "object_id"],
+            "properties": {
+              "object_type": { "type": "string", "minLength": 1 },
+              "object_id": { "type": "string", "minLength": 1 }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

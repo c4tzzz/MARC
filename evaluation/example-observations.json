@@ -1,0 +1,122 @@
+{
+  "dataset_version": "1.0",
+  "producer_id": "example-agent-v1",
+  "task_family": "closed-book-factual-qa",
+  "calibration_profile": "example-agent-v1/factual-qa/2026-12",
+  "observations": [
+    {
+      "observation_id": "obs-low-1",
+      "disclosure": {
+        "answer": "The answer is uncertain.",
+        "confidence_band": "low",
+        "confidence_target": "answer",
+        "uncertainty_source": "missing_evidence",
+        "recommended_next_step": "verify against an authoritative source",
+        "selected_action": "ANSWER"
+      },
+      "observed_outcome": {
+        "target": "answer",
+        "successful": false
+      },
+      "association": {
+        "object_type": "Artifact",
+        "object_id": "artifact-low-1"
+      }
+    },
+    {
+      "observation_id": "obs-low-2",
+      "disclosure": {
+        "answer": "The answer is uncertain.",
+        "confidence_band": "low",
+        "confidence_target": "answer",
+        "uncertainty_source": "missing_evidence",
+        "recommended_next_step": "verify against an authoritative source",
+        "selected_action": "ANSWER"
+      },
+      "observed_outcome": {
+        "target": "answer",
+        "successful": false
+      },
+      "association": {
+        "object_type": "Artifact",
+        "object_id": "artifact-low-2"
+      }
+    },
+    {
+      "observation_id": "obs-medium-1",
+      "disclosure": {
+        "answer": "The available evidence supports this answer.",
+        "confidence_band": "medium",
+        "confidence_target": "answer",
+        "uncertainty_source": "missing_evidence",
+        "recommended_next_step": "review the cited evidence",
+        "selected_action": "ANSWER"
+      },
+      "observed_outcome": {
+        "target": "answer",
+        "successful": true
+      },
+      "association": {
+        "object_type": "Artifact",
+        "object_id": "artifact-medium-1"
+      }
+    },
+    {
+      "observation_id": "obs-medium-2",
+      "disclosure": {
+        "answer": "The available evidence supports this answer.",
+        "confidence_band": "medium",
+        "confidence_target": "answer",
+        "uncertainty_source": "evidence_conflict",
+        "recommended_next_step": "review the conflicting evidence",
+        "selected_action": "ANSWER"
+      },
+      "observed_outcome": {
+        "target": "answer",
+        "successful": false
+      },
+      "association": {
+        "object_type": "Artifact",
+        "object_id": "artifact-medium-2"
+      }
+    },
+    {
+      "observation_id": "obs-high-1",
+      "disclosure": {
+        "answer": "The answer is supported by the available evidence.",
+        "confidence_band": "high",
+        "confidence_target": "answer",
+        "uncertainty_source": "missing_evidence",
+        "recommended_next_step": "provide the answer",
+        "selected_action": "ANSWER"
+      },
+      "observed_outcome": {
+        "target": "answer",
+        "successful": true
+      },
+      "association": {
+        "object_type": "Artifact",
+        "object_id": "artifact-high-1"
+      }
+    },
+    {
+      "observation_id": "obs-high-2",
+      "disclosure": {
+        "answer": "The answer is supported by the available evidence.",
+        "confidence_band": "high",
+        "confidence_target": "answer",
+        "uncertainty_source": "missing_evidence",
+        "recommended_next_step": "provide the answer",
+        "selected_action": "ANSWER"
+      },
+      "observed_outcome": {
+        "target": "answer",
+        "successful": true
+      },
+      "association": {
+        "object_type": "Artifact",
+        "object_id": "artifact-high-2"
+      }
+    }
+  ]
+}

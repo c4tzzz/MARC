@@ -47,7 +47,9 @@ check the shape of declared loop fields but cannot prove that execution stops.
 
 ## Extension handling
 
-Fields beginning with `x_` are accepted by the strict reference validators and
-schemas as private extensions. Other unknown fields are rejected by this
-reference profile. This repository behavior must not be interpreted as adding a
-normative requirement beyond the Internet-Draft.
+Specification-compatible validators accept private extensions. Fields beginning
+with `x_` are accepted without warning; other unrecognized fields produce a
+warning because the prefix is recommended rather than mandatory in draft-03.
+The optional strict reference profile rejects non-`x_` unknown fields and
+applies local size limits. Strict-profile behavior is deployment policy, not an
+additional MARC protocol requirement.

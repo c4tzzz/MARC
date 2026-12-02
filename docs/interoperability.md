@@ -14,9 +14,16 @@ The repository provides two language-neutral vector sets:
   for MARC-Disclosure.
 
 Each vector declares the record, validity, errors, and warnings expected from
-the reference implementations. Exact English messages are a repository
-regression contract, not protocol semantics; an independent implementation can
-use different wording while preserving validity and requirement level.
+the reference implementations. Exact English diagnostics are a repository
+regression contract, not protocol semantics; another implementation can use
+different wording while preserving validity and requirement level.
+
+## Schema profiles
+
+The base schemas check normative machine-expressible constraints and allow
+extensions. The strict schemas implement the repository's optional closed-field
+and size-limit policy. Reports must state which schema or validator mode was
+used.
 
 ## Carrier association fixture
 
@@ -27,13 +34,16 @@ remains attached to the Artifact. It is not a formal A2A extension.
 
 ## Testing another implementation
 
-1. Parse each vector without rewriting its values.
-2. Validate the appropriate MARC profile.
-3. Preserve error and warning classification.
-4. Test Core-to-Disclosure projection when implemented.
-5. For a carrier mapping, verify the target object as well as payload delivery.
-6. Report the draft revision, implementation version, tested functions, and
-   deviations.
+1. Pin the draft revision, schema profile, and repository release.
+2. Parse each vector without rewriting values.
+3. Validate the appropriate MARC profile.
+4. Preserve error/warning classification for normative and recommendation-level
+   cases.
+5. Test Core-to-Disclosure projection when implemented.
+6. For a carrier mapping, verify the target object as well as payload delivery.
+7. Report implementation provenance and whether code or validation logic was
+   independently developed.
+8. Record deviations and unsupported functions explicitly.
 
 ## Built-in checks
 

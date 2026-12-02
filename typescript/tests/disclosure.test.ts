@@ -54,6 +54,26 @@ describe("MARC-Disclosure", () => {
     });
   });
 
+  test("uses the same extension policy in disclosure validation", () => {
+    const record = {
+      answer: "A result.",
+      confidence_band: "high",
+      confidence_target: "answer",
+      uncertainty_source: "missing_evidence",
+      recommended_next_step: "review the result",
+      selected_action: "ANSWER",
+      vendor_context: "example",
+    };
+    expect(validateDisclosure(record)).toEqual({
+      valid: true,
+      errors: [],
+      warnings: ['extension field should use the "x_" prefix: vendor_context'],
+    });
+    expect(validateDisclosure(record, { strict: true }).errors).toEqual([
+      "unknown field: vendor_context",
+    ]);
+  });
+
   test("rejects an invalid source record", () => {
     expect(() =>
       projectDisclosure({ ...answerRecord, primary_source: "none" }, "An answer"),
