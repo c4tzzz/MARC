@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "marc-core.schema.json",
   "title": "MARC-Core Record",
-  "description": "Non-normative JSON Schema validation aid for MARC-Core 1.0 as specified by draft-c4tz-marc-02.",
+  "description": "Non-normative JSON Schema validation aid for MARC-Core 1.0 as specified by draft-c4tz-marc-03.",
   "type": "object",
   "required": [
     "marc_version",

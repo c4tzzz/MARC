@@ -1,4 +1,4 @@
-"""Reference implementation for draft-c4tz-marc-02."""
+"""Reference implementation for draft-c4tz-marc-03."""
 
 from .disclosure import project_disclosure
 from .models import CoreRecord, DisclosureRecord, Uncertainty
@@ -14,4 +14,4 @@ __all__ = [
     "validate_disclosure",
 ]
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"

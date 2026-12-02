@@ -242,5 +242,12 @@ export function validateDisclosure(record: unknown): ValidationResult {
   validateEnum(record, "selected_action", selectedActions, errors);
   validateUnknownFields(record, disclosureFields, errors);
 
+  if (
+    record.selected_action === "ANSWER" &&
+    record.confidence_target !== "answer"
+  ) {
+    errors.push('confidence_target must be "answer" for ANSWER');
+  }
+
   return { valid: errors.length === 0, errors, warnings: [] };
 }

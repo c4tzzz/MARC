@@ -37,6 +37,23 @@ describe("MARC-Disclosure", () => {
     expect(validateDisclosure(disclosure).valid).toBe(true);
   });
 
+
+  test("rejects ANSWER with a non-answer confidence target", () => {
+    const result = validateDisclosure({
+      answer: "The result is available.",
+      confidence_band: "high",
+      confidence_target: "direct_answer_suitability",
+      uncertainty_source: "missing_evidence",
+      recommended_next_step: "review the supporting evidence",
+      selected_action: "ANSWER",
+    });
+    expect(result).toEqual({
+      valid: false,
+      errors: ['confidence_target must be "answer" for ANSWER'],
+      warnings: [],
+    });
+  });
+
   test("rejects an invalid source record", () => {
     expect(() =>
       projectDisclosure({ ...answerRecord, primary_source: "none" }, "An answer"),

@@ -1,0 +1,8 @@
+{
+  "answer": "The documented behavior is supported.",
+  "confidence_band": "high",
+  "confidence_target": "answer",
+  "uncertainty_source": "missing_evidence",
+  "recommended_next_step": "review the cited sources",
+  "selected_action": "ANSWER"
+}

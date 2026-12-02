@@ -1,0 +1,28 @@
+[
+  {
+    "name": "valid-disclosure-answer",
+    "valid": true,
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "name": "valid-disclosure-clarify",
+    "valid": true,
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "name": "valid-disclosure-without-action",
+    "valid": true,
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "name": "invalid-disclosure-answer-confidence-target",
+    "valid": false,
+    "errors": [
+      "confidence_target must be \"answer\" for ANSWER"
+    ],
+    "warnings": []
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "answer": "The result is available.",
+  "confidence_band": "high",
+  "confidence_target": "direct_answer_suitability",
+  "uncertainty_source": "missing_evidence",
+  "recommended_next_step": "review the supporting evidence",
+  "selected_action": "ANSWER"
+}

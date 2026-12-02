@@ -1,4 +1,4 @@
-/** Typed data model for MARC 1.0 as specified by draft-c4tz-marc-02. */
+/** Typed data model for MARC 1.0 as specified by draft-c4tz-marc-03. */
 
 export const uncertaintySources = [
   "ambiguity",

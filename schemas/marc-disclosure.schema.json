@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "marc-disclosure.schema.json",
   "title": "MARC-Disclosure Object",
-  "description": "Non-normative JSON Schema validation aid for MARC-Disclosure 1.0 as specified by draft-c4tz-marc-02.",
+  "description": "Non-normative JSON Schema validation aid for MARC-Disclosure 1.0 as specified by draft-c4tz-marc-03.",
   "type": "object",
   "required": [
     "answer",
@@ -41,5 +41,16 @@
   "patternProperties": {
     "^x_": {}
   },
-  "additionalProperties": false
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "required": ["selected_action"],
+        "properties": { "selected_action": { "const": "ANSWER" } }
+      },
+      "then": {
+        "properties": { "confidence_target": { "const": "answer" } }
+      }
+    }
+  ]
 }

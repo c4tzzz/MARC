@@ -11,3 +11,5 @@ The in-memory dictionary represents a storage boundary, not a production databas
 ```bash
 python integrations/gateway/example.py
 ```
+
+The gateway receives an already-produced assertion; it does not calculate the scores or select the action.

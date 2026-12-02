@@ -35,16 +35,17 @@ describe("JSON Schemas", () => {
     }
   });
 
-  test("disclosure schema accepts the projected shape", () => {
-    expect(
-      disclosure({
-        answer: "The result is available.",
-        confidence_band: "high",
-        confidence_target: "answer",
-        uncertainty_source: "missing_evidence",
-        recommended_next_step: "review the supporting evidence",
-        selected_action: "ANSWER",
-      }),
-    ).toBe(true);
+  test("disclosure schema accepts every positive example", () => {
+    const directory = join(root, "examples", "disclosure", "valid");
+    for (const filename of readdirSync(directory).sort()) {
+      expect(disclosure(load(join(directory, filename))), filename).toBe(true);
+    }
+  });
+
+  test("disclosure schema rejects every negative example", () => {
+    const directory = join(root, "examples", "disclosure", "invalid");
+    for (const filename of readdirSync(directory).sort()) {
+      expect(disclosure(load(join(directory, filename))), filename).toBe(false);
+    }
   });
 });

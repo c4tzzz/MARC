@@ -1,16 +1,17 @@
-# Generic agent flow
+# Synthetic generic-agent boundary example
 
-This executable example shows the controller boundary without depending on an agent framework:
+This executable example shows where MARC begins and ends without depending on an
+agent framework:
 
 ```text
-request -> assessment -> MARC-Core -> selected_action
-        -> execution -> reassessment -> MARC-Disclosure
+request -> synthetic host assessment -> MARC-Core -> validation -> disclosure
 ```
 
-Run it after installing the Python package:
+The assessment values are deliberately hard-coded heuristics for demonstration.
+They are **not** a confidence estimator, calibration method, safety classifier,
+or recommended production controller. MARC defines the interoperable meaning of
+a supplied assertion, not how the host derives it.
 
 ```bash
 python integrations/generic-agent/example.py
 ```
-
-The assessment values are deliberately supplied by the example controller. MARC defines their interoperable meaning, not the model-specific method used to compute them.

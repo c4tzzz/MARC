@@ -11,3 +11,5 @@ The second record uses `parent_decision_id` to correlate the post-retrieval deci
 ```bash
 python integrations/rag-controller/example.py
 ```
+
+The numeric values are fixture data supplied by the example. They are not a calibration method.
