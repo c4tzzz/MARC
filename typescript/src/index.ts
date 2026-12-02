@@ -13,6 +13,7 @@ export {
   type SelectedAction,
   type Uncertainty,
   type UncertaintySource,
+  type ValidationOptions,
   type ValidationResult,
 } from "./types.js";
 export { validateCore, validateDisclosure } from "./validator.js";

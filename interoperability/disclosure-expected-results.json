@@ -24,5 +24,13 @@
       "confidence_target must be \"answer\" for ANSWER"
     ],
     "warnings": []
+  },
+  {
+    "name": "valid-disclosure-unprefixed-extension-warning",
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "extension field should use the \"x_\" prefix: vendor_context"
+    ]
   }
 ]

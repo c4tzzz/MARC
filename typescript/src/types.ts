@@ -46,6 +46,7 @@ export interface Uncertainty {
   capability_limit: number;
   evidence_conflict: number;
   safety: number;
+  [extension: `x_${string}`]: unknown;
 }
 
 export interface MarcCore {
@@ -76,6 +77,11 @@ export interface MarcDisclosure {
   recommended_next_step: string;
   selected_action?: SelectedAction;
   [extension: `x_${string}`]: unknown;
+}
+
+export interface ValidationOptions {
+  /** Apply the repository's local strict reference profile. */
+  strict?: boolean;
 }
 
 export interface ValidationResult {

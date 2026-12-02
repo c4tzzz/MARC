@@ -1,60 +1,54 @@
 # Contributing
 
-Contributions should improve implementability, validation, or independent
-interoperability for `draft-c4tz-marc-03`. This repository does not replace the
-Internet-Draft and must not silently introduce new MARC semantics.
+Contributions should improve implementability, validation, evaluation, or
+independent interoperability for `draft-c4tz-marc-03`. The Internet-Draft is the
+specification source; this repository must not silently introduce new MARC
+semantics.
 
 We welcome:
 
-- independent validators and implementation reports;
+- independent validators and language implementations;
 - carrier mappings and association tests;
-- gateway, agent-runtime, and evaluation integrations;
-- interoperability results;
-- reproducible specification feedback.
+- positive and negative conformance vectors;
+- external evaluation datasets and calibration reports;
+- documentation clarifications; and
+- security or privacy hardening.
 
-Keep integrations small and explicit about their boundary. In particular, do
-not present synthetic example scores as a MARC confidence-estimation method.
-MARC defines the representation; the host method that derives an assertion is a
-separate concern.
-
-Classify supported normative `MUST` violations as errors and supported `SHOULD`
-deviations as warnings. If the draft is ambiguous, report the ambiguity instead
-of inventing a new normative rule in code.
-
-## Development
+## Before opening a pull request
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
 python -m pip install -e ".[dev]"
 npm ci
 python -m pytest
 npm run build
 npm test
+python tools/check_repository_consistency.py
 ```
 
-Before opening a pull request:
+A change to fields, enumerations, required relationships, or normative behavior
+must cite the applicable draft section. If the draft is silent, open a
+Specification ambiguity issue rather than encoding a new rule as if it were
+normative.
 
-1. update the common vectors for validation behavior changes;
-2. keep Python, TypeScript, and JSON Schema behavior aligned where applicable;
-3. validate positive and negative examples;
-4. update public documentation and fixture versions;
-5. state which draft revision is implemented; and
-6. avoid claims of IETF, A2A, or other project endorsement.
+## Validation modes
 
-## Independent implementations
+Do not confuse the optional strict reference profile with protocol conformance.
+Base validators and schemas enforce mechanically checkable draft requirements.
+Strict mode adds a local closed-field and size-limit policy. New diagnostics
+must identify which category they belong to.
 
-Use the **Implementation report** issue template and include:
+## Interoperability reports
 
-- implementation language or framework;
-- supported MARC profile and draft revision;
-- vector and carrier-association results;
-- independently developed versus shared validation logic; and
-- deviations or ambiguities discovered.
+An external report should include:
 
-A failing vector can still provide useful specification evidence.
+- draft revision and implementation version;
+- implementation authorship and development provenance;
+- tested profiles and functions;
+- schema/validator mode;
+- input vectors and observed results;
+- carrier version and mapping, where applicable; and
+- known deviations or unsupported behavior.
 
-## Security reports
-
-Do not disclose suspected vulnerabilities in a public issue. Follow
+Use the implementation-report issue template when public disclosure is
+appropriate. Report security vulnerabilities privately according to
 [SECURITY.md](SECURITY.md).

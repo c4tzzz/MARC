@@ -14,14 +14,17 @@ def project_disclosure(
     answer: str,
     *,
     include_selected_action: bool = True,
+    strict: bool = False,
 ) -> dict[str, Any]:
-    """Deterministically project a valid core record and user-visible content.
+    """Project a valid Core record and user-visible content.
 
     Internal numeric values are intentionally absent from the returned object.
     Set ``include_selected_action=False`` to omit the optional action label.
+    ``strict=True`` applies the repository's local reference profile to both
+    source and projected records.
     """
 
-    core_result = validate_core(core)
+    core_result = validate_core(core, strict=strict)
     if not core_result.valid:
         raise ValueError("invalid MARC-Core record: " + "; ".join(core_result.errors))
 
@@ -36,7 +39,7 @@ def project_disclosure(
     if include_selected_action:
         disclosure["selected_action"] = data["selected_action"]
 
-    disclosure_result = validate_disclosure(disclosure)
+    disclosure_result = validate_disclosure(disclosure, strict=strict)
     if not disclosure_result.valid:
         raise ValueError(
             "invalid MARC-Disclosure projection: "

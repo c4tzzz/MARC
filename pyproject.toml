@@ -24,6 +24,11 @@ classifiers = [
 ]
 dependencies = []
 
+[project.urls]
+Homepage = "https://github.com/c4tzzz/MARC"
+Specification = "https://datatracker.ietf.org/doc/draft-c4tz-marc/03/"
+Issues = "https://github.com/c4tzzz/MARC/issues"
+
 [project.optional-dependencies]
 dev = [
   "jsonschema>=4.23,<5",

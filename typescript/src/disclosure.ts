@@ -1,9 +1,14 @@
 /** Deterministic projection from MARC-Core to MARC-Disclosure. */
 
-import type { MarcCore, MarcDisclosure, SelectedAction } from "./types.js";
+import type {
+  MarcCore,
+  MarcDisclosure,
+  SelectedAction,
+  ValidationOptions,
+} from "./types.js";
 import { validateCore, validateDisclosure } from "./validator.js";
 
-export interface ProjectionOptions {
+export interface ProjectionOptions extends ValidationOptions {
   includeSelectedAction?: boolean;
 }
 
@@ -12,7 +17,7 @@ export function projectDisclosure(
   answer: string,
   options: ProjectionOptions = {},
 ): MarcDisclosure {
-  const coreResult = validateCore(core);
+  const coreResult = validateCore(core, options);
   if (!coreResult.valid) {
     throw new Error(`invalid MARC-Core record: ${coreResult.errors.join("; ")}`);
   }
@@ -29,7 +34,7 @@ export function projectDisclosure(
     disclosure.selected_action = core.selected_action as SelectedAction;
   }
 
-  const disclosureResult = validateDisclosure(disclosure);
+  const disclosureResult = validateDisclosure(disclosure, options);
   if (!disclosureResult.valid) {
     throw new Error(
       `invalid MARC-Disclosure projection: ${disclosureResult.errors.join("; ")}`,
