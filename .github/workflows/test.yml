@@ -33,29 +33,34 @@ jobs:
       - name: Install TypeScript dependencies
         run: npm ci
 
-      - name: Validate both JSON Schemas
+      - name: Check repository consistency
+        run: python tools/check_repository_consistency.py
+
+      - name: Validate JSON Schemas and examples
         run: |
-          python -m pytest tests/test_schemas.py
+          python -m pytest tests/test_schemas.py tests/test_evaluation_schema.py
+          python -m pytest tests/test_valid_examples.py tests/test_invalid_examples.py tests/test_disclosure_examples.py
           npm run test:schemas
 
-      - name: Validate positive and negative examples
-        run: python -m pytest tests/test_valid_examples.py tests/test_invalid_examples.py tests/test_disclosure_examples.py
-
-      - name: Run Python tests
-        run: python -m pytest
+      - name: Run Python tests and package smoke test
+        run: |
+          python -m compileall -q python
+          python -m pytest
+          python -m pip wheel . --no-deps --wheel-dir dist
 
       - name: Build and test TypeScript
         run: |
           npm run build
-          npm run test:typescript
+          npm test
 
-      - name: Run common vectors and require cross-language agreement
+      - name: Run common vectors and cross-language agreement
         run: |
           python -m pytest tests/test_interoperability.py tests/test_disclosure_interoperability.py tests/test_a2a_lifecycle_profile.py
           npm run test:interop
 
-      - name: Run integration examples
+      - name: Run integration and evaluation examples
         run: |
           python integrations/generic-agent/example.py
           python integrations/rag-controller/example.py
           python integrations/gateway/example.py
+          marc evaluate evaluation/example-observations.json --json
