@@ -55,7 +55,7 @@ jobs:
 
       - name: Run common vectors and cross-language agreement
         run: |
-          python -m pytest tests/test_interoperability.py tests/test_disclosure_interoperability.py tests/test_a2a_lifecycle_profile.py
+          python -m pytest tests/test_interoperability.py tests/test_disclosure_interoperability.py tests/test_a2a_lifecycle_profile.py tests/test_icon_supervisory_fixture.py
           npm run test:interop
 
       - name: Run integration and evaluation examples
@@ -63,4 +63,5 @@ jobs:
           python integrations/generic-agent/example.py
           python integrations/rag-controller/example.py
           python integrations/gateway/example.py
+          python integrations/icon-supervisory-plane/example.py
           marc evaluate evaluation/example-observations.json --json

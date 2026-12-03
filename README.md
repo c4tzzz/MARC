@@ -30,7 +30,9 @@ This repository:
 - projects a valid MARC-Core record into the smaller disclosure form;
 - provides specification-compatible and strict JSON Schemas;
 - supplies common vectors for independent implementations;
-- tests carrier-object association with an experimental A2A lifecycle; and
+- tests carrier-object association with an experimental A2A lifecycle;
+- tests separation between MARC telemetry and external ICON supervisory policy;
+  and
 - includes a protocol-neutral evaluator for declared confidence bands.
 
 ## Install and use
@@ -125,9 +127,17 @@ does not by itself certify calibration. See [evaluation guidance](docs/evaluatio
 - [`interoperability/disclosure-vectors.json`](interoperability/disclosure-vectors.json)
   — MARC-Disclosure vectors;
 - [`interoperability/a2a-marc-disclosure-lifecycle.json`](interoperability/a2a-marc-disclosure-lifecycle.json)
-  — experimental object-association fixture.
+  — experimental A2A object-association fixture; and
+- [`interoperability/icon-supervisory-lifecycle.json`](interoperability/icon-supervisory-lifecycle.json)
+  — experimental ICON supervisory-plane policy-separation fixture.
 
-The A2A fixture is not an adopted or formal A2A extension.
+The A2A and ICON fixtures are implementation experiments. They do not claim
+adoption by either project. The ICON fixture deliberately keeps external policy
+and authorization authoritative: a valid MARC assertion can still be rejected
+as policy-inconsistent.
+
+See the [ICON requirements mapping](docs/icon-requirements-mapping.md) and the
+[IETF 128 Hackathon plan](docs/ietf-128-hackathon-plan.md).
 
 ## Development
 
@@ -143,8 +153,8 @@ python tools/check_repository_consistency.py
 ```
 
 CI checks schemas, examples, validation modes, shared vectors, Python/TypeScript
-agreement, the A2A fixture, the evaluator, repository-version consistency, and
-integration examples.
+agreement, the A2A and ICON fixtures, the evaluator, repository-version
+consistency, and integration examples.
 
 ## Repository map
 
@@ -154,8 +164,11 @@ integration examples.
 - [`typescript/src/`](typescript/src/) — TypeScript reference implementation;
 - [`examples/`](examples/) — positive and negative records;
 - [`evaluation/`](evaluation/) — external-observation schema and example;
-- [`interoperability/`](interoperability/) — common vectors and carrier fixture;
-- [`docs/`](docs/) — implementation, receiver, calibration, trust, and scope guidance.
+- [`interoperability/`](interoperability/) — common vectors and experimental
+  carrier/supervisory fixtures;
+- [`integrations/`](integrations/) — small protocol-boundary examples; and
+- [`docs/`](docs/) — implementation, receiver, calibration, trust, scope, ICON,
+  and Hackathon guidance.
 
 ## Trust, security, and scope
 
@@ -173,8 +186,9 @@ Read:
 
 ## Contributing
 
-Independent validators, carrier mappings, evaluation results, and compatibility
-reports are first-class contributions. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Independent validators, carrier mappings, supervisory-plane experiments,
+evaluation results, and compatibility reports are first-class contributions.
+See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
