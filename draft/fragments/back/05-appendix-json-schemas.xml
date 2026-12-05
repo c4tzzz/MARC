@@ -1,0 +1,81 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<section anchor="appendix-json-schemas">
+      <name>JSON Schema Definitions</name>
+      <t>The following JSON Schemas <xref target="JSON-SCHEMA-2020-12"/> define the machine-expressible structural constraints for JSON <xref target="JSON"/> encodings of MARC-Core and MARC-Disclosure. For JSON conformance, an implementation MUST enforce these schemas or an equivalent validator. The prose remains normative for field semantics and requirements that cannot be expressed by the schemas. A conflict between prose and schema is a specification defect and must not be resolved by silently adding local restrictions.</t>
+      <section anchor="appendix-marc-core-json-schema">
+        <name>MARC-Core JSON Schema</name>
+        <sourcecode type="json">{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "marc-core.schema.json",
+  "title": "MARC-Core Record",
+  "description": "Normative structural schema for MARC-Core 1.0.",
+  "type": "object",
+  "required": ["marc_version", "pre_capability", "uncertainty", "primary_source", "remediability", "selected_action", "confidence_band", "confidence_target", "recommended_next_step"],
+  "properties": {
+    "marc_version": {"type": "string", "const": "1.0"},
+    "decision_id": {"type": "string", "minLength": 1},
+    "parent_decision_id": {"type": ["string", "null"], "minLength": 1},
+    "iteration": {"type": "integer", "minimum": 0},
+    "max_iterations": {"type": "integer", "minimum": 0},
+    "calibration_profile": {"type": "string", "minLength": 1},
+    "pre_capability": {"type": "number", "minimum": 0.0, "maximum": 1.0},
+    "uncertainty": {
+      "type": "object",
+      "required": ["ambiguity", "missing_evidence", "capability_limit", "evidence_conflict", "safety"],
+      "properties": {
+        "ambiguity": {"type": "number", "minimum": 0.0, "maximum": 1.0},
+        "missing_evidence": {"type": "number", "minimum": 0.0, "maximum": 1.0},
+        "capability_limit": {"type": "number", "minimum": 0.0, "maximum": 1.0},
+        "evidence_conflict": {"type": "number", "minimum": 0.0, "maximum": 1.0},
+        "safety": {"type": "number", "minimum": 0.0, "maximum": 1.0}
+      },
+      "additionalProperties": true
+    },
+    "primary_source": {"type": "string", "enum": ["ambiguity", "missing_evidence", "capability_limit", "evidence_conflict", "safety"]},
+    "secondary_source": {"type": ["string", "null"], "enum": ["ambiguity", "missing_evidence", "capability_limit", "evidence_conflict", "safety", null]},
+    "remediability": {"type": "string", "enum": ["user_clarification", "retrieval", "tool", "human", "none"]},
+    "selected_action": {"type": "string", "enum": ["ANSWER", "CLARIFY", "RETRIEVE", "TOOL", "DELIBERATE", "ABSTAIN", "ESCALATE"]},
+    "post_answer_confidence": {"type": ["number", "null"], "minimum": 0.0, "maximum": 1.0},
+    "confidence_band": {"type": "string", "enum": ["low", "medium", "high"]},
+    "confidence_target": {"type": "string", "enum": ["answer", "direct_answer_suitability", "action_suitability"]},
+    "recommended_next_step": {"type": "string", "minLength": 1}
+  },
+  "additionalProperties": true,
+  "allOf": [{
+    "if": {"properties": {"selected_action": {"const": "ANSWER"}}, "required": ["selected_action"]},
+    "then": {
+      "required": ["post_answer_confidence", "confidence_target"],
+      "properties": {
+        "post_answer_confidence": {"type": "number", "minimum": 0.0, "maximum": 1.0},
+        "confidence_target": {"const": "answer"}
+      }
+    }
+  }]
+}</sourcecode>
+      </section>
+      <section anchor="appendix-marc-disclosure-json-schema">
+        <name>MARC-Disclosure JSON Schema</name>
+        <sourcecode type="json">{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "marc-disclosure.schema.json",
+  "title": "MARC-Disclosure Object",
+  "description": "Normative structural schema for MARC-Disclosure 1.0.",
+  "type": "object",
+  "required": ["answer", "confidence_band", "confidence_target", "uncertainty_source", "recommended_next_step"],
+  "properties": {
+    "answer": {"type": "string", "minLength": 1},
+    "confidence_band": {"type": "string", "enum": ["low", "medium", "high"]},
+    "confidence_target": {"type": "string", "enum": ["answer", "direct_answer_suitability", "action_suitability"]},
+    "uncertainty_source": {"type": "string", "enum": ["ambiguity", "missing_evidence", "capability_limit", "evidence_conflict", "safety"]},
+    "recommended_next_step": {"type": "string", "minLength": 1},
+    "selected_action": {"type": "string", "enum": ["ANSWER", "CLARIFY", "RETRIEVE", "TOOL", "DELIBERATE", "ABSTAIN", "ESCALATE"]}
+  },
+  "additionalProperties": true,
+  "allOf": [{
+    "if": {"required": ["selected_action"], "properties": {"selected_action": {"const": "ANSWER"}}},
+    "then": {"properties": {"confidence_target": {"const": "answer"}}}
+  }]
+}</sourcecode>
+      </section>
+    </section>
+    

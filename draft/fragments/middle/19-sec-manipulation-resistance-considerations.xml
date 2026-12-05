@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<section anchor="sec-manipulation-resistance-considerations">
+      <name>Manipulation-Resistance Considerations</name>
+      <t>MARC signals <bcp14>MUST NOT</bcp14> be used to infer user psychology for the purpose of increasing persuasive force, exploitability, attachment, or behavioral compliance.</t>
+      <t>Adaptation based on MARC output <bcp14>SHOULD</bcp14> be limited to reliability, accessibility, safety, auditability, or operational routing objectives.</t>
+      <t>User-visible MARC disclosures <bcp14>SHOULD</bcp14> avoid anthropomorphic claims, affective bonding cues, or language that implies sentience, social deference, or emotional state.</t>
+      <t>Where MARC is applied in emotionally sensitive or mental-health-related interactions, deployments <bcp14>SHOULD</bcp14> minimize retention of signals that could reasonably be reinterpreted as proxies for vulnerability, dependency, or distress unless retention is strictly required for a safety or legal purpose.</t>
+    </section>
+    

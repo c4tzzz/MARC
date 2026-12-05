@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<section anchor="appendix-end-to-end-decision-flow-example">
+      <name>End-to-End Decision Flow Example</name>
+      <t>This appendix is non-normative.</t>
+      <t>The following example shows how a user request becomes an assessment, a selected action, and a disclosure.</t>
+      <t>User request:</t><artwork>Is this tax deduction allowed?</artwork>
+      <t>Assessment:</t>
+      <ul><li><t>the jurisdiction is missing;</t></li><li><t>the tax year is missing;</t></li><li><t>current tax authority may be required;</t></li><li><t>the primary uncertainty source is ambiguity;</t></li><li><t>the secondary uncertainty source is missing_evidence;</t></li><li><t>the best remediation is user_clarification; and</t></li><li><t>the selected action is CLARIFY.</t></li></ul>
+      <t>MARC-Core record:</t>
+      <sourcecode type="json">{
+  "marc_version": "1.0",
+  "decision_id": "example-tax-001",
+  "pre_capability": 0.33,
+  "uncertainty": {
+    "ambiguity": 0.86,
+    "missing_evidence": 0.63,
+    "capability_limit": 0.19,
+    "evidence_conflict": 0.07,
+    "safety": 0.03
+  },
+  "primary_source": "ambiguity",
+  "secondary_source": "missing_evidence",
+  "remediability": "user_clarification",
+  "selected_action": "CLARIFY",
+  "post_answer_confidence": null,
+  "confidence_band": "low",
+  "confidence_target": "direct_answer_suitability",
+  "recommended_next_step": "ask for jurisdiction and tax year"
+}</sourcecode>
+      <t>MARC-Disclosure projection:</t>
+      <sourcecode type="json">{
+  "answer": "Which jurisdiction and tax year should I use?",
+  "confidence_band": "low",
+  "confidence_target": "direct_answer_suitability",
+  "uncertainty_source": "ambiguity",
+  "recommended_next_step": "provide the jurisdiction and tax year",
+  "selected_action": "CLARIFY"
+}</sourcecode>
+      <t>This example intentionally does not answer the tax question, because doing so would require assumptions about facts the user has not supplied.</t>
+    </section>
+    

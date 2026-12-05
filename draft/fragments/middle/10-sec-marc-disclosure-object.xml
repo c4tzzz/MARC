@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<section anchor="sec-marc-disclosure-object">
+      <name>MARC-Disclosure Object</name>
+      <t>When uncertainty information is exposed to a downstream system or end user, a MARC implementation <bcp14>MUST</bcp14> provide, at minimum, semantically equivalent values for the following fields:</t>
+      <ul>
+        <li><t>answer</t></li><li><t>confidence_band</t></li><li><t>confidence_target</t></li><li><t>uncertainty_source</t></li><li><t>recommended_next_step</t></li>
+      </ul>
+      <t>A disclosure <bcp14>MAY</bcp14> include selected_action when exposing the action label helps downstream routing or user interface consistency.</t>
+      <section anchor="sec-meaning-of-the-answer-field"><name>Meaning of the Answer Field</name><t>The answer field carries the user-visible content associated with the selected action. For ANSWER, it contains the answer itself. For CLARIFY, it contains the clarification request. For ABSTAIN or ESCALATE, it contains a brief refusal or escalation message. For RETRIEVE, TOOL, or DELIBERATE, a user-facing system <bcp14>MAY</bcp14> defer disclosure until the controller re-enters assessment and selects a terminal user-visible action.</t></section>
+      <section anchor="sec-projection-from-marc-core">
+        <name>Projection from MARC-Core</name>
+        <t>A MARC-Disclosure object is a projection of MARC-Core. Unless a deployment-specific policy defines a stricter mapping, the following mapping is <bcp14>RECOMMENDED</bcp14>:</t>
+        <artwork type="ascii-art">| MARC-Disclosure field | MARC-Core source |
+|---|---|
+| answer | user-visible content associated with selected_action |
+| confidence_band | confidence_band |
+| confidence_target | confidence_target |
+| uncertainty_source | primary_source |
+| recommended_next_step | recommended_next_step |
+| selected_action | selected_action, if exposed |</artwork>
+        <t>The projection <bcp14>SHOULD</bcp14> omit internal numeric scores unless the deployment has calibrated those scores for the relevant task family and tested the presentation for misuse or overreliance.</t>
+      </section>
+      <section anchor="sec-disclosure-constraints">
+        <name>Disclosure Constraints</name>
+        <t>The disclosure profile <bcp14>SHOULD</bcp14> be short, structured, and consistent across turns. It <bcp14>SHOULD NOT</bcp14> rely on long free-form explanations as the primary vehicle for uncertainty communication.</t>
+        <t>A MARC disclosure <bcp14>SHOULD NOT</bcp14> require exposure of chain-of-thought, hidden prompts, or raw internal rationales.</t>
+        <t>A MARC disclosure <bcp14>SHOULD</bcp14> identify uncertainty in task terms rather than through anthropomorphic claims about feelings, self-awareness, or internal mental states. Statements such as "I feel unsure" are <bcp14>NOT RECOMMENDED</bcp14> when a statement such as "the request is ambiguous" or "current evidence is missing" is available.</t>
+        <t>User-visible confidence indicators <bcp14>SHOULD</bcp14> avoid false precision. Percentages, fine-grained scores, or visually dominant certainty cues <bcp14>SHOULD NOT</bcp14> be shown unless they have been calibrated for the relevant task family and tested for misuse or overreliance effects.</t>
+        <t>A user interface <bcp14>SHOULD NOT</bcp14> display confidence_band without preserving or presenting confidence_target semantics.</t>
+      </section>
+    </section>
+    

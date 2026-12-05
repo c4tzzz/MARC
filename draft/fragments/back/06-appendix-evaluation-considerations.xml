@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<section anchor="appendix-evaluation-considerations">
+      <name>Evaluation Considerations</name>
+      <t>This appendix is non-normative.</t>
+      <t>A deployment claiming MARC conformance <bcp14>SHOULD</bcp14> evaluate at least the following properties:</t>
+      <ul><li><t>task accuracy or task success;</t></li><li><t>quality of primary-action selection;</t></li><li><t>quality of uncertainty-source attribution;</t></li><li><t>confidence calibration and discrimination;</t></li><li><t>rate of unnecessary retrieval, tool use, or escalation; and</t></li><li><t>effects on user overreliance.</t></li></ul>
+      <t>A deployment claiming MARC conformance <bcp14>SHOULD</bcp14> evaluate, where applicable:</t>
+      <ul><li><t>action-selection accuracy for each selected_action;</t></li><li><t>precision and recall for CLARIFY, RETRIEVE, TOOL, ABSTAIN, and ESCALATE decisions;</t></li><li><t>primary_source attribution accuracy;</t></li><li><t>confusion matrices for uncertainty-source attribution;</t></li><li><t>calibration error for confidence_band mappings;</t></li><li><t>correctness of confidence_target assignment;</t></li><li><t>false-direct-answer rate, where ANSWER was selected but a corrective action would have materially improved reliability;</t></li><li><t>false-externalization rate, including unnecessary RETRIEVE, TOOL, or ESCALATE actions;</t></li><li><t>loop termination behavior under adversarial or pathological inputs;</t></li><li><t>escalation appropriateness in high-risk domains; and</t></li><li><t>user comprehension of confidence_band, confidence_target, uncertainty_source, and recommended_next_step.</t></li></ul>
+      <t>Evaluation datasets <bcp14>SHOULD</bcp14> include examples for each primary_source and each selected_action. They <bcp14>SHOULD</bcp14> also include negative examples where the superficially plausible action is not the correct MARC action.</t>
+      <t>When the task structure permits, evaluation <bcp14>MAY</bcp14> include both ordinary calibration metrics and metacognitive sensitivity metrics in order to distinguish performance from knowledge about performance.</t>
+      <t>For deployments involving human-AI interaction, evaluation <bcp14>SHOULD</bcp14> also include human-side measures such as reliance calibration, refusal comprehension, clarification burden, escalation acceptance, and whether users can correctly restate the source of uncertainty after interaction.</t>
+    </section>
+    

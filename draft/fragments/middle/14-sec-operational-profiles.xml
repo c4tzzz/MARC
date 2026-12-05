@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<section anchor="sec-operational-profiles">
+      <name>Operational Profiles</name>
+      <t>MARC can be adopted through several operational profiles. These profiles describe deployment modes; they do not define separate MARC versions.</t>
+      <section anchor="sec-marc-core-only"><name>MARC-Core Only</name><t>A MARC-Core-only deployment emits MARC-Core records for internal logging, orchestration, audit, evaluation, or incident analysis. It does not necessarily expose MARC fields to end users. This profile is suitable for model gateways, RAG controllers, agent runtimes, and evaluation harnesses that need consistent control metadata.</t></section>
+      <section anchor="sec-marc-disclosure"><name>MARC-Disclosure</name><t>A MARC-Disclosure deployment projects a MARC-Core decision into user-visible or downstream-visible disclosure fields. This profile is suitable when an interface needs to present a short answer, confidence band, confidence target, uncertainty source, and recommended next step without exposing raw numeric scores or internal reasoning.</t></section>
+      <section anchor="sec-marc-carrying">
+        <name>MARC-Carrying</name>
+        <t>A MARC-Carrying deployment transports MARC-Core or MARC-Disclosure fields inside another protocol, API envelope, task-status object, event stream, or audit log. The carrying protocol remains responsible for transport, authentication, authorization, ordering, confidentiality, and integrity. MARC-Carrying conformance requires preservation of MARC field semantics, not any particular wire encoding.</t>
+        <t>A deployment <bcp14>MAY</bcp14> implement more than one operational profile. For example, a gateway can log MARC-Core internally, expose MARC-Disclosure to users, and carry selected MARC fields to another agent during handoff.</t>
+      </section>
+    </section>
+    

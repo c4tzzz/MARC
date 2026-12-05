@@ -32,41 +32,53 @@ provides one experimental A2A-style lifecycle. It checks that `CLARIFY` and
 `RETRIEVE` remain attached to their Messages and that the terminal `ANSWER`
 remains attached to the Artifact. It is not a formal A2A extension.
 
-## Supervisory-plane policy fixture
+## Supervisory-plane policy fixtures
 
 [`../interoperability/icon-supervisory-lifecycle.json`](../interoperability/icon-supervisory-lifecycle.json)
 provides a protocol-neutral ICON-style experiment. It checks a producer's valid
 MARC-Core assertion against an external supervisory policy result.
 
-The fixture demonstrates two separate decisions:
+[`../interoperability/icon-supervisory-negative-cases.json`](../interoperability/icon-supervisory-negative-cases.json)
+checks receiver behavior before policy use. An invalid MARC object and an
+unsupported major version are rejected without policy evaluation or disclosure.
 
-1. whether the MARC object is structurally valid; and
-2. whether the declared action is acceptable under external policy and
-   authorization context.
+These fixtures distinguish:
 
-A valid MARC record is never treated as authorization. When policy requires
-`ESCALATE` but the producer declares `ANSWER`, the supervisory example reports
-a policy mismatch, preserves the original assertion, and does not silently
-rewrite or disclose it.
+1. MARC version and structural validation;
+2. external policy comparison;
+3. authorization by a separate control plane;
+4. carrier-object association;
+5. disclosure routing; and
+6. later empirical evaluation of producer behavior.
+
+A successful result at one layer does not prove success at another. In
+particular, a valid MARC record is never treated as authorization. When policy
+requires `ESCALATE` but the producer declares `ANSWER`, the supervisory example
+reports a policy mismatch, preserves the original assertion, and does not
+silently rewrite or disclose it.
 
 See the [ICON requirements mapping](icon-requirements-mapping.md),
-[IETF 128 Hackathon plan](ietf-128-hackathon-plan.md), and executable
-[`icon-supervisory-plane` example](../integrations/icon-supervisory-plane/README.md).
+[IETF 128 Hackathon plan](ietf-128-hackathon-plan.md), executable
+[`icon-supervisory-plane` example](../integrations/icon-supervisory-plane/README.md),
+and [external Control Plane PR #12 report](../interoperability/reports/icon-control-plane-pr12.md).
 
 ## Testing another implementation
 
-1. Pin the draft revision, schema profile, and repository release.
-2. Parse each vector without rewriting values.
-3. Validate the appropriate MARC profile.
+1. Pin the draft revision, schema profile, repository release, and fixture
+   commit.
+2. Parse each vector without rewriting its values.
+3. Validate the appropriate MARC profile before policy or authorization use.
 4. Preserve error/warning classification for normative and recommendation-level
    cases.
 5. Test Core-to-Disclosure projection when implemented.
 6. For a carrier mapping, verify the target object as well as payload delivery.
 7. For a supervisory integration, keep validation, authorization, policy
    comparison, intervention, and disclosure as distinguishable results.
-8. Report implementation provenance and whether code or validation logic was
+8. Preserve a rejected producer assertion and record the external decision
+   separately.
+9. Report implementation provenance and whether code or validation logic was
    independently developed.
-9. Record deviations and unsupported functions explicitly.
+10. Record deviations and unsupported functions explicitly.
 
 ## Built-in checks
 
@@ -74,6 +86,7 @@ See the [ICON requirements mapping](icon-requirements-mapping.md),
 python -m pytest tests/test_interoperability.py \
   tests/test_disclosure_interoperability.py \
   tests/test_a2a_lifecycle_profile.py \
-  tests/test_icon_supervisory_fixture.py
+  tests/test_icon_supervisory_fixture.py \
+  tests/test_draft04_xml.py
 npm run test:interop
 ```

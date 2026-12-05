@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<rfc xmlns:xi="http://www.w3.org/2001/XInclude" version="3" category="exp" submissionType="independent" ipr="trust200902" docName="draft-c4tz-marc-04" symRefs="true" sortRefs="true">
+  <xi:include href="fragments/front.xml"/>
+  <middle>
+    <xi:include href="fragments/middle/01-sec-introduction.xml"/>
+    <xi:include href="fragments/middle/02-sec-problem-statement.xml"/>
+    <xi:include href="fragments/middle/03-sec-requirements-language-and-terminology.xml"/>
+    <xi:include href="fragments/middle/04-sec-design-goals-and-non-goals.xml"/>
+    <xi:include href="fragments/middle/05-sec-applicability.xml"/>
+    <xi:include href="fragments/middle/06-sec-use-cases.xml"/>
+    <xi:include href="fragments/middle/07-sec-architecture-and-processing-model.xml"/>
+    <xi:include href="fragments/middle/08-sec-marc-values-and-decision-policy.xml"/>
+    <xi:include href="fragments/middle/09-sec-marc-core-object.xml"/>
+    <xi:include href="fragments/middle/10-sec-marc-disclosure-object.xml"/>
+    <xi:include href="fragments/middle/11-sec-versioning-and-extension-rules.xml"/>
+    <xi:include href="fragments/middle/12-sec-receiver-processing.xml"/>
+    <xi:include href="fragments/middle/13-sec-relationship-to-agent-communication-protocols.xml"/>
+    <xi:include href="fragments/middle/14-sec-operational-profiles.xml"/>
+    <xi:include href="fragments/middle/15-sec-human-factors-considerations.xml"/>
+    <xi:include href="fragments/middle/16-sec-trust-model.xml"/>
+    <xi:include href="fragments/middle/17-sec-security-considerations.xml"/>
+    <xi:include href="fragments/middle/18-sec-privacy-considerations.xml"/>
+    <xi:include href="fragments/middle/19-sec-manipulation-resistance-considerations.xml"/>
+    <xi:include href="fragments/middle/20-sec-iana-considerations.xml"/>
+    <xi:include href="fragments/middle/21-sec-conformance.xml"/>
+    <xi:include href="fragments/middle/22-sec-interoperability-and-operational-considerations.xml"/>
+  </middle>
+  <back>
+    <xi:include href="fragments/back/01-references.xml"/>
+    <xi:include href="fragments/back/02-appendix-end-to-end-decision-flow-example.xml"/>
+    <xi:include href="fragments/back/03-appendix-example-marc-core-records.xml"/>
+    <xi:include href="fragments/back/04-appendix-example-marc-disclosure-objects.xml"/>
+    <xi:include href="fragments/back/05-appendix-json-schemas.xml"/>
+    <xi:include href="fragments/back/06-appendix-evaluation-considerations.xml"/>
+    <xi:include href="fragments/back/07-appendix-design-rationale-and-literature-traceability.xml"/>
+    <xi:include href="fragments/back/08-appendix-changes-from-03.xml"/>
+    <xi:include href="fragments/back/09-appendix-validation-test-vectors.xml"/>
+    <xi:include href="fragments/back/10-appendix-implementation-status.xml"/>
+  </back>
+</rfc>

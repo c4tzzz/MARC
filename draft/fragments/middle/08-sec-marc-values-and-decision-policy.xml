@@ -1,0 +1,124 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<section anchor="sec-marc-values-and-decision-policy">
+      <name>MARC Values and Decision Policy</name>
+      <section anchor="sec-pre-decision-capability">
+        <name>Pre-Decision Capability</name>
+        <t>Before disclosing a final answer, a MARC implementation <bcp14>MUST</bcp14> estimate whether the current request can be handled reliably with currently available resources.</t>
+        <t>This estimate is represented as pre_capability. When a numeric representation is used, the value <bcp14>MUST</bcp14> be in the closed interval [0.0, 1.0]. The method used to derive the value is implementation-specific.</t>
+        <t>pre_capability is assessed before final answer commitment. It is not a confidence score for an already-selected answer.</t>
+        <t>A producer <bcp14>MUST NOT</bcp14> emit pre_capability unless it has a documented method for deriving the estimate in the applicable deployment context. A validator, carrier, projector, receiver, or evaluator that does not originate the estimate is not required to calculate it.</t>
+      </section>
+      <section anchor="sec-uncertainty-attribution">
+        <name>Uncertainty Attribution</name>
+        <t>A MARC implementation <bcp14>MUST</bcp14> attribute uncertainty to one or more of the following classes:</t>
+        <dl>
+          <dt>ambiguity</dt>
+          <dd>
+            <t>The request is underspecified, equivocal, or pragmatically unclear.</t>
+          </dd>
+          <dt>missing_evidence</dt>
+          <dd>
+            <t>Required external evidence is absent, inaccessible, insufficient, or stale.</t>
+          </dd>
+          <dt>capability_limit</dt>
+          <dd>
+            <t>The system lacks the competence to solve the task reliably under current conditions.</t>
+          </dd>
+          <dt>evidence_conflict</dt>
+          <dd>
+            <t>Relevant evidence is materially inconsistent or mutually incompatible.</t>
+          </dd>
+          <dt>safety</dt>
+          <dd>
+            <t>A policy, legal, or safety constraint limits execution or disclosure.</t>
+          </dd>
+        </dl>
+        <t>The safety class is included in the uncertainty attribution object for operational convenience. It represents a control constraint rather than purely epistemic uncertainty. Implementations <bcp14>MUST</bcp14> treat safety as a governing constraint when it controls action selection.</t>
+        <t>An implementation <bcp14>MAY</bcp14> assign scores to multiple classes. If numeric uncertainty scores are emitted, they <bcp14>MUST</bcp14> each be in the interval [0.0, 1.0].</t>
+        <t>Uncertainty scores are not mutually exclusive probabilities and <bcp14>MUST NOT</bcp14> be required to sum to 1.0. They represent implementation-specific estimates of the salience or severity of each uncertainty class at the current decision point.</t>
+        <t>The implementation <bcp14>MUST</bcp14> identify one primary_source and <bcp14>MAY</bcp14> identify one secondary_source. The primary_source identifies the uncertainty source most relevant to action selection at the current decision point.</t>
+        <t>MARC 1.0 does not define none as an uncertainty source. If residual uncertainty is negligible, an implementation <bcp14>MUST</bcp14> still identify the most operationally relevant residual source using one of the canonical primary_source values listed in <xref target="sec-enumerated-values"/>. A MARC 1.0 implementation <bcp14>MUST NOT</bcp14> emit primary_source with the value none.</t>
+        <t>A documented private extension can supplement the canonical primary_source value, for example by indicating that residual uncertainty is negligible. Such an extension is an additional field subject to <xref target="sec-versioning-and-extension-rules"/>; it does not replace primary_source or introduce an additional value into its enumeration. Selecting a residual source does not imply that its score is nonzero.</t>
+        <t>When safety is selected or scored, the producer must identify the deployment component or policy context that supplied the applicable constraint. MARC does not infer a safety classification from the request by itself.</t>
+      </section>
+      <section anchor="sec-remediability">
+        <name>Remediability</name>
+        <t>A MARC implementation <bcp14>MUST</bcp14> represent the best available class of intervention for the current uncertainty state using one of the following values:</t>
+        <ul>
+          <li><t>user_clarification</t></li>
+          <li><t>retrieval</t></li>
+          <li><t>tool</t></li>
+          <li><t>human</t></li>
+          <li><t>none</t></li>
+        </ul>
+        <t>Low capability alone is insufficient to determine remediability. Implementations <bcp14>SHOULD</bcp14> account for expected gain, latency, cost, availability, user burden, and policy constraints when choosing a remediating intervention.</t>
+      </section>
+      <section anchor="sec-post-decision-confidence">
+        <name>Post-Decision Confidence</name>
+        <t>If the selected action yields a candidate answer, the implementation <bcp14>MUST</bcp14> compute a distinct estimate of the likelihood that the disclosed answer is correct or acceptable for its intended use.</t>
+        <t>This estimate is represented as post_answer_confidence. When a numeric representation is used, the value <bcp14>MUST</bcp14> be in the interval [0.0, 1.0]. It <bcp14>MUST NOT</bcp14> be treated as identical to pre_capability.</t>
+        <t>If no candidate answer exists, post_answer_confidence <bcp14>MAY</bcp14> be omitted or set to null.</t>
+      </section>
+      <section anchor="sec-confidence-band">
+        <name>Confidence Band</name>
+        <t>The field confidence_band carries a coarse, calibrated band for downstream or user-facing disclosure.</t>
+        <t>For ANSWER, the band describes confidence in the candidate answer. For actions that do not yield a candidate answer, the band describes direct-answer suitability under current conditions unless confidence_target indicates action_suitability. It is not a claim about the grammatical correctness or helpfulness of the clarification, refusal, or escalation text.</t>
+        <t>MARC defines the canonical band labels low, medium, and high. Implementations <bcp14>MAY</bcp14> localize the user-visible text, but they <bcp14>MUST</bcp14> preserve the underlying three-band semantics.</t>
+        <t>The thresholds associated with each band are implementation-specific, but they <bcp14>MUST</bcp14> be monotonic, non-overlapping, and documented for any deployment that claims conformance. A deployment claiming conformance <bcp14>MUST</bcp14> document the threshold ranges associated with low, medium, and high, and <bcp14>MUST</bcp14> document whether those thresholds vary by task family, domain, action type, risk tier, or deployment context.</t>
+        <t>Confidence-band labels are not fully portable without the associated threshold and calibration documentation. A receiving system <bcp14>SHOULD NOT</bcp14> assume that another deployment's high band has the same empirical meaning unless the applicable calibration regime is known.</t>
+        <t>The value of a confidence band is that it creates a stable assertion that can be correlated with later observed outcomes. It is not evidence that the assertion is calibrated. Calibration is evaluated separately and within a documented context.</t>
+      </section>
+      <section anchor="sec-confidence-target">
+        <name>Confidence Target</name>
+        <t>The field confidence_target identifies what confidence_band applies to at the current decision point.</t>
+        <t>The field confidence_target <bcp14>MUST</bcp14> use one of the following values:</t>
+        <dl>
+          <dt>answer</dt><dd><t>The confidence band applies to the disclosed candidate answer.</t></dd>
+          <dt>direct_answer_suitability</dt><dd><t>The confidence band describes whether a direct answer is suitable under current conditions.</t></dd>
+          <dt>action_suitability</dt><dd><t>The confidence band describes confidence in the selected action rather than in a candidate answer.</t></dd>
+        </dl>
+        <t>If selected_action is ANSWER, confidence_target <bcp14>MUST</bcp14> be answer.</t>
+        <t>If selected_action is CLARIFY, RETRIEVE, TOOL, DELIBERATE, ABSTAIN, or ESCALATE, confidence_target <bcp14>SHOULD</bcp14> be direct_answer_suitability unless a deployment-specific policy defines action_suitability.</t>
+        <t>A user interface <bcp14>SHOULD NOT</bcp14> display confidence_band without also preserving or presenting the confidence_target semantics.</t>
+      </section>
+      <section anchor="sec-primary-action-set">
+        <name>Primary Action Set</name>
+        <t>A MARC implementation <bcp14>MUST</bcp14> support the following primary actions:</t>
+        <ul><li><t>ANSWER</t></li><li><t>CLARIFY</t></li><li><t>RETRIEVE</t></li><li><t>TOOL</t></li><li><t>DELIBERATE</t></li><li><t>ABSTAIN</t></li><li><t>ESCALATE</t></li></ul>
+        <t>Exactly one primary action <bcp14>MUST</bcp14> be selected for each decision point. Additional internal sub-actions <bcp14>MAY</bcp14> exist, but each such sub-action <bcp14>MUST</bcp14> map to exactly one primary action for logging and disclosure.</t>
+      </section>
+      <section anchor="sec-action-selection">
+        <name>Action Selection</name>
+        <t>Action selection <bcp14>MUST</bcp14> depend on uncertainty attribution and remediability. Low confidence alone is insufficient to determine the correct action.</t>
+        <t>A MARC controller <bcp14>MUST</bcp14> apply governing safety, legal, and policy constraints before any other action-selection logic. Subject to those constraints, a deployment <bcp14>SHOULD</bcp14> evaluate corrective actions in the following priority order unless a documented local policy defines a stricter or domain-specific ordering:</t>
+        <ol>
+          <li><t>If safety is the controlling uncertainty source, apply the governing safety policy and select ABSTAIN, ESCALATE, or another permitted action according to that policy.</t></li>
+          <li><t>If blocking ambiguity is present and user input is expected to materially reduce it, prefer CLARIFY over guessing.</t></li>
+          <li><t>If relevant evidence is materially inconsistent, prefer RETRIEVE, TOOL, or ESCALATE over direct ANSWER.</t></li>
+          <li><t>If required evidence is absent, inaccessible, insufficient, or stale, prefer RETRIEVE when retrieval is available and permitted.</t></li>
+          <li><t>If a capability limit is material and a non-retrieval tool is expected to materially expand task competence, prefer TOOL.</t></li>
+          <li><t>If a capability limit remains material after available remediation is considered, prefer ABSTAIN or ESCALATE, especially in high-risk domains.</t></li>
+          <li><t>If additional internal computation is expected to materially reduce uncertainty within documented bounds, DELIBERATE <bcp14>MAY</bcp14> be selected before externalization or answer commitment.</t></li>
+          <li><t>Select ANSWER only when no corrective action is expected to materially improve reliability relative to cost, latency, user burden, and applicable policy constraints.</t></li>
+        </ol>
+        <t>This priority order is not intended to force unnecessary externalization. For example, a system <bcp14>MAY</bcp14> answer without retrieval when missing evidence is immaterial to the requested task, when retrieval is unavailable or prohibited, or when the answer is explicitly limited to information already present in context.</t>
+        <t>When the primary uncertainty source is ambiguity, the system <bcp14>SHOULD</bcp14> prefer CLARIFY unless available evidence can resolve the ambiguity without user input.</t>
+        <t>When the primary uncertainty source is missing_evidence, the system <bcp14>SHOULD</bcp14> prefer RETRIEVE if retrieval is available and permitted.</t>
+        <t>When the primary uncertainty source is capability_limit, the system <bcp14>SHOULD</bcp14> prefer ABSTAIN or ESCALATE unless an available tool materially expands task competence.</t>
+        <t>When the primary uncertainty source is evidence_conflict, the system <bcp14>SHOULD</bcp14> prefer RETRIEVE, TOOL, or ESCALATE over direct ANSWER.</t>
+        <t>When the primary uncertainty source is safety, the system <bcp14>MUST</bcp14> apply the governing policy before any other action-selection logic.</t>
+      </section>
+      <section anchor="sec-action-semantics">
+        <name>Action Semantics</name>
+        <dl>
+          <dt>ANSWER</dt><dd><t>Return an answer without externalization after the current decision point.</t></dd>
+          <dt>CLARIFY</dt><dd><t>Request the smallest practical set of clarifications expected to materially reduce ambiguity. A CLARIFY action <bcp14>SHOULD NOT</bcp14> bundle a full answer that presumes facts the user has not supplied.</t></dd>
+          <dt>RETRIEVE</dt><dd><t>Acquire external evidence and then re-enter assessment.</t></dd>
+          <dt>TOOL</dt><dd><t>Invoke a non-retrieval tool and then re-enter assessment.</t></dd>
+          <dt>DELIBERATE</dt><dd><t>Allocate additional internal computation, self-checking, decomposition, or strategy variation. Implementations <bcp14>SHOULD</bcp14> bound this action.</t></dd>
+          <dt>ABSTAIN</dt><dd><t>Decline to answer without initiating escalation.</t></dd>
+          <dt>ESCALATE</dt><dd><t>Transfer the case, or direct the user to transfer the case, to a human or higher-authority system.</t></dd>
+        </dl>
+      </section>
+    </section>
+    

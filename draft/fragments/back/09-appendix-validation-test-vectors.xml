@@ -1,0 +1,75 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<section anchor="appendix-validation-test-vectors">
+      <name>Validation Test Vectors</name>
+      <t>This appendix is non-normative.</t>
+      <section anchor="appendix-valid-answer-record"><name>Valid ANSWER Record</name><t>A valid ANSWER record includes selected_action set to ANSWER, post_answer_confidence present and non-null, and confidence_target set to answer.</t><sourcecode type="json">{
+  "marc_version": "1.0",
+  "pre_capability": 0.80,
+  "uncertainty": {"ambiguity": 0.05, "missing_evidence": 0.10, "capability_limit": 0.08, "evidence_conflict": 0.02, "safety": 0.00},
+  "primary_source": "missing_evidence",
+  "secondary_source": null,
+  "remediability": "none",
+  "selected_action": "ANSWER",
+  "post_answer_confidence": 0.77,
+  "confidence_band": "high",
+  "confidence_target": "answer",
+  "recommended_next_step": "provide the answer"
+}</sourcecode></section>
+      <section anchor="appendix-invalid-answer-without-post-answer-confidence"><name>Invalid ANSWER without post_answer_confidence</name><t>The following record is invalid because selected_action is ANSWER but post_answer_confidence is null.</t><sourcecode type="json">{
+  "marc_version": "1.0",
+  "pre_capability": 0.80,
+  "uncertainty": {"ambiguity": 0.05, "missing_evidence": 0.10, "capability_limit": 0.08, "evidence_conflict": 0.02, "safety": 0.00},
+  "primary_source": "missing_evidence",
+  "remediability": "none",
+  "selected_action": "ANSWER",
+  "post_answer_confidence": null,
+  "confidence_band": "high",
+  "confidence_target": "answer",
+  "recommended_next_step": "provide the answer"
+}</sourcecode></section>
+      <section anchor="appendix-invalid-primary-source-none"><name>Invalid primary_source none</name><t>The following record is invalid because MARC 1.0 does not define none as an uncertainty source.</t><sourcecode type="json">{
+  "marc_version": "1.0",
+  "pre_capability": 0.80,
+  "uncertainty": {"ambiguity": 0.00, "missing_evidence": 0.00, "capability_limit": 0.00, "evidence_conflict": 0.00, "safety": 0.00},
+  "primary_source": "none",
+  "remediability": "none",
+  "selected_action": "ANSWER",
+  "post_answer_confidence": 0.90,
+  "confidence_band": "high",
+  "confidence_target": "answer",
+  "recommended_next_step": "provide the answer"
+}</sourcecode></section>
+      <section anchor="appendix-invalid-score-range"><name>Invalid Score Range</name><t>The following record is invalid because uncertainty.missing_evidence is greater than 1.0.</t><sourcecode type="json">{
+  "marc_version": "1.0",
+  "pre_capability": 0.80,
+  "uncertainty": {"ambiguity": 0.05, "missing_evidence": 1.20, "capability_limit": 0.08, "evidence_conflict": 0.02, "safety": 0.00},
+  "primary_source": "missing_evidence",
+  "remediability": "none",
+  "selected_action": "ANSWER",
+  "post_answer_confidence": 0.77,
+  "confidence_band": "high",
+  "confidence_target": "answer",
+  "recommended_next_step": "provide the answer"
+}</sourcecode></section>
+      <section anchor="appendix-invalid-confidence-target-for-answer"><name>Invalid confidence_target for ANSWER</name><t>The following record is invalid because selected_action is ANSWER but confidence_target is direct_answer_suitability.</t><sourcecode type="json">{
+  "marc_version": "1.0",
+  "pre_capability": 0.80,
+  "uncertainty": {"ambiguity": 0.05, "missing_evidence": 0.10, "capability_limit": 0.08, "evidence_conflict": 0.02, "safety": 0.00},
+  "primary_source": "missing_evidence",
+  "remediability": "none",
+  "selected_action": "ANSWER",
+  "post_answer_confidence": 0.77,
+  "confidence_band": "high",
+  "confidence_target": "direct_answer_suitability",
+  "recommended_next_step": "provide the answer"
+}</sourcecode></section>
+      <section anchor="appendix-invalid-disclosure-confidence-target"><name>Invalid MARC-Disclosure Confidence Target for ANSWER</name><t>The following disclosure is invalid because selected_action is ANSWER but confidence_target is direct_answer_suitability. The same rule applies when confidence_target is action_suitability. When selected_action is omitted, this conditional check does not by itself restrict confidence_target; its other requirements still apply.</t><sourcecode type="json">{
+  "answer": "The result is available.",
+  "confidence_band": "high",
+  "confidence_target": "direct_answer_suitability",
+  "uncertainty_source": "missing_evidence",
+  "recommended_next_step": "review the supporting evidence",
+  "selected_action": "ANSWER"
+}</sourcecode></section>
+    </section>
+    

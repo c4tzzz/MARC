@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<section anchor="sec-introduction">
+      <name>Introduction</name>
+      <t>Generative and agentic workflows combine answering, clarification, retrieval, tool use, abstention, and escalation, but they lack a common representation of the decision state that selected one of those actions. As a result, downstream components can receive an output without knowing what uncertainty drove the decision, what a confidence label refers to, or what next step was intended.</t>
+      <t>MARC defines a small, implementation-neutral profile for that decision-point assertion. It specifies pre-decision capability, uncertainty-source attribution, remediability, one selected action, confidence targeting, and a reduced disclosure object. It leaves scoring methods and model internals unspecified.</t>
+      <t>MARC does not make an assertion trustworthy. A receiver can preserve, validate, audit, compare, or reject a MARC record, but it continues to apply external policy, authorization, provenance, and safety controls. A structurally valid MARC action can therefore be refused by a supervisory or enforcement component.</t>
+      <t>The experiment asks whether independent emitters, validators, receivers, carriers, and evaluators can preserve these semantics and their association with the intended decision, message, or result. Experimental objectives and reporting guidance are defined in <xref target="sec-experimental-scope-and-objectives"/>.</t>
+      <t>This document is proposed for publication as an Experimental RFC through the Independent Submission Stream. It is not an IETF working group product, does not claim IETF consensus, and does not define an Internet Standard or a mandatory deployment architecture.</t>
+    </section>
+    

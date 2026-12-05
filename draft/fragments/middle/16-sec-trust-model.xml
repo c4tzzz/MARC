@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<section anchor="sec-trust-model">
+      <name>Trust Model</name>
+      <t>A MARC record is a producer assertion about a decision point. It is not proof that the selected action, confidence band, uncertainty source, confidence target, policy decision, authorization decision, or answer is correct.</t>
+      <t>A receiver <bcp14>MUST NOT</bcp14> treat MARC validity as authorization or policy approval. External policy and authorization mechanisms remain authoritative.</t>
+      <t>A MARC deployment <bcp14>SHOULD</bcp14> distinguish at least the following trust contexts:</t>
+      <dl>
+        <dt>local</dt><dd><t>The producer and receiver operate within one administrative domain.</t></dd>
+        <dt>delegated</dt><dd><t>The producer acts under context or policy supplied by another component. The receiver still decides whether that delegation is acceptable.</t></dd>
+        <dt>cross-domain</dt><dd><t>The assertion arrives from another administrative domain and is not trusted solely because it is well formed.</t></dd>
+        <dt>attested</dt><dd><t>External mechanisms bind the assertion to an authenticated emitter, request, session, or protected carrier context.</t></dd>
+      </dl>
+      <t>Authentication establishes who emitted or carried an assertion; it does not establish calibration, correctness, policy compliance, or authorization.</t>
+      <t>When MARC metadata crosses a trust boundary, or influences routing, automation, escalation, audit, or user-facing disclosure, the carrying protocol or deployment environment <bcp14>MUST</bcp14> provide authenticated integrity and context binding, and <bcp14>SHOULD</bcp14> provide replay protection and confidentiality appropriate to the deployment.</t>
+      <t>When a MARC object is stored, exported, or forwarded separately from the protected carrier that originally supplied those properties, the deployment <bcp14>SHOULD</bcp14> use object-level integrity and provenance protection. This document does not define a signature format.</t>
+    </section>
+    

@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<section anchor="appendix-design-rationale-and-literature-traceability">
+      <name>Design Rationale and Literature Traceability</name>
+      <t>This appendix is non-normative.</t>
+      <t>The requirement to separate pre-decision capability and post-decision confidence is informed by work in human and model metacognition <xref target="STEYVERS-META2025"/> and by evidence of choice-supportive bias in LLM confidence estimates <xref target="KUMARAN2026"/>.</t>
+      <t>The confidence_target field is included because confidence_band alone can be ambiguous across answer and non-answer actions. For ANSWER, confidence_band refers to the candidate answer. For actions such as CLARIFY, RETRIEVE, TOOL, ABSTAIN, or ESCALATE, confidence_band usually refers to direct-answer suitability under current conditions.</t>
+      <t>The uncertainty taxonomy and the emphasis on choosing a corrective action rather than only abstaining are motivated by benchmark work on identifying and solving uncertainty <xref target="LIU-CONFUSE2025"/>.</t>
+      <t>The treatment of retrieval and tool use as controlled externalization is motivated by work on value-based cognitive offloading <xref target="GILBERT2024"/>.</t>
+      <t>The prohibition on using MARC signals for persuasive optimization is motivated by findings on AI persuasion risks <xref target="SALVI2025"/>.</t>
+    </section>
+    

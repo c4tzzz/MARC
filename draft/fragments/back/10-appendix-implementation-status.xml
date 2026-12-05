@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<section anchor="appendix-implementation-status" removeInRFC="true">
+      <name>Implementation Status</name>
+      <t>This section records development artifacts and interoperability experience. It does not certify operational effectiveness, calibration, or IETF adoption.</t>
+      <t>As of 5 December 2026, the public <eref target="https://github.com/c4tzzz/MARC">MARC repository</eref> provides release v0.3.0-draft03 and later main-branch integration material. The reference implementation includes Python and TypeScript validators, MARC-Core to MARC-Disclosure projection, base and strict JSON Schemas, shared vectors, an external-outcome evaluator, A2A and ICON lifecycle fixtures, and automated cross-language tests.</t>
+      <t>A separately developed Control &amp; Enforcement Plane integration is published in <eref target="https://github.com/billwuqin/Agent-Observability-Intervention-Control/pull/12">Agent-Observability-Intervention-Control PR #12</eref> from fork commit ea88cf66feee1f68f3e64d5320d5e428619ae90a. It consumes a snapshot of the MARC ICON supervisory fixture and uses Receipt-v1 as the external authorization object.</t>
+      <ul><li><t>CLARIFY, ESCALATE, and an authorized ANSWER are admitted when the receipt verb matches the selected action.</t></li><li><t>A structurally valid MARC ANSWER is refused when external policy and the receipt require ESCALATE.</t></li><li><t>The mismatch produces VERB_MISMATCH, collapses the test session, and a subsequent attempt returns PRIOR_COLLAPSE.</t></li><li><t>The original MARC assertion is preserved rather than rewritten by the integration.</t></li></ul>
+      <t>The external contributor reports 32 successful unit tests using the documented command. At the date of this revision, the contribution is an open upstream pull request. It is evidence of a separately developed carrier and enforcement integration, not a complete independent reimplementation of the MARC validator and not an ICON adoption claim.</t>
+      <t>An expanded interoperability experiment is planned for the IETF 128 Hackathon. The planned work uses the Control Plane as the main authorization integration point, AgentOps for trajectory data, and Handover for CLARIFY and ESCALATE routing.</t>
+    </section>
+  

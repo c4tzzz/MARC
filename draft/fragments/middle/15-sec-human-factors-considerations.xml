@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<section anchor="sec-human-factors-considerations">
+      <name>Human Factors Considerations</name>
+      <t>MARC is partly motivated by an operational human-factors problem: users often treat fluent language, detailed explanations, and fast responses as cues of competence even when those cues are weakly related to actual correctness. For this reason, MARC separates action selection from disclosure and requires disclosure of uncertainty source, confidence target, and recommended next step in addition to a confidence band.</t>
+      <t>User interfaces that expose MARC output <bcp14>SHOULD</bcp14> present confidence, confidence target, uncertainty source, and recommended next step together as a coherent unit. Showing confidence without source attribution, confidence-target semantics, or next-step guidance is <bcp14>NOT RECOMMENDED</bcp14> because it can promote either overreliance or unhelpful refusal without remediation.</t>
+      <t>Deployments <bcp14>SHOULD</bcp14> prefer wording that supports calibrated reliance over affective bonding or deference. In particular, a deployment <bcp14>SHOULD NOT</bcp14> use MARC fields to select language intended to increase attachment, social compliance, or perceived sentience.</t>
+      <t>In high-risk domains, including health, legal, financial, safety, or mental-health-related contexts, the threshold for ESCALATE or ABSTAIN <bcp14>SHOULD</bcp14> be set conservatively, and disclosure <bcp14>SHOULD</bcp14> make the limits of automation operationally clear.</t>
+    </section>
+    

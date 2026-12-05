@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<section anchor="sec-relationship-to-agent-communication-protocols">
+      <name>Relationship to Agent Communication Protocols</name>
+      <t>MARC is not an agent discovery protocol, authorization protocol, transport protocol, task protocol, tool-invocation protocol, identity framework, or provenance framework. MARC can be carried as metadata by such protocols when a system needs to disclose control state, uncertainty source, selected action, confidence band, confidence target, or recommended next step.</t>
+      <t>For example, an agent-to-agent protocol, model gateway, or API-native tool-calling interface could carry MARC metadata in a response metadata field, task-status object, diagnostic extension, envelope, or audit log, where its extension rules permit. The receiving system could then use the MARC fields to route the task, present a disclosure, decide whether additional validation is required, request clarification, or trigger human review.</t>
+      <t>Support for a generic metadata field does not by itself constitute a MARC implementation or endorsement by the carrying protocol's maintainers. A mapping and the components that use it can be evaluated against MARC-Carrying requirements without changing the carrying protocol's core specification.</t>
+      <t>An opaque round trip demonstrates delivery of the tested metadata. Evaluating MARC-Carrying also examines semantic preservation, the documented mapping, and the association of metadata with the intended decision or content. Components that produce, validate, project, or interpret MARC records exercise additional functions; each experimental report identifies the functions actually tested.</t>
+      <t>A deployment can exchange only MARC-Disclosure while retaining MARC-Core and numeric scores locally. The disclosed fields remain assertions by the emitter and can themselves reveal sensitive information; they are subject to the trust and privacy considerations in this document.</t>
+      <t>MARC is intended to complement, not replace, protocol work on identity, authentication, authorization, discovery, capability advertisement, task state, tool schemas, provenance, or human-in-the-loop workflows.</t>
+      <t>A protocol-specific embedding of MARC <bcp14>SHOULD</bcp14> preserve the field semantics defined here. A deployment <bcp14>MAY</bcp14> map MARC fields to protocol-native names if the mapping is documented and reversible.</t>
+      <t>A protocol-specific embedding <bcp14>SHOULD</bcp14> distinguish MARC-Core from MARC-Disclosure. In particular, an embedding <bcp14>SHOULD NOT</bcp14> expose internal numeric scores to end users merely because those scores are present in an internal MARC-Core record.</t>
+      <t>In a supervisory architecture, MARC can describe the producer decision while a separate policy or authorization component decides whether the attempted action is permitted. A carrying protocol or enforcement plane <bcp14>MUST NOT</bcp14> treat structural MARC validity as authorization, and it <bcp14>SHOULD</bcp14> preserve the original assertion when recording an external refusal or override.</t>
+      <section anchor="sec-example-carrier-locations">
+        <name>Example Carrier Locations</name>
+        <t>A carrying protocol <bcp14>MAY</bcp14> transport MARC-Core or MARC-Disclosure in any metadata location that preserves MARC semantics. Examples include:</t>
+        <ul><li><t>an API response metadata object;</t></li><li><t>an agent task-status object;</t></li><li><t>a tool-result diagnostic object;</t></li><li><t>an audit-log event;</t></li><li><t>an escalation envelope; or</t></li><li><t>a protocol extension field reserved for diagnostic or control metadata.</t></li></ul>
+        <t>A carrying protocol <bcp14>MUST NOT</bcp14> reinterpret MARC confidence bands, confidence targets, uncertainty sources, remediability values, or selected actions in a way that changes the semantics defined by this document.</t>
+      </section>
+    </section>
+    

@@ -1,0 +1,75 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<section anchor="sec-architecture-and-processing-model">
+      <name>Architecture and Processing Model</name>
+      <section anchor="sec-functional-components">
+        <name>Functional Components</name>
+        <t>A MARC deployment conceptually contains the following components:</t>
+        <ul>
+          <li>
+            <t>a base model;</t>
+          </li>
+          <li>
+            <t>a controller;</t>
+          </li>
+          <li>
+            <t>zero or more external resources, such as retrieval systems, non-retrieval tools, or human escalation paths; and</t>
+          </li>
+          <li>
+            <t>a downstream consumer, such as a user interface, API gateway, logging system, evaluation harness, or another agent.</t>
+          </li>
+        </ul>
+        <t>The functional decomposition is conceptual. An implementation <bcp14>MAY</bcp14> place all functions inside a single model endpoint, an orchestration service, a model gateway, or an agent runtime.</t>
+      </section>
+      <section anchor="sec-producer-and-receiver-roles">
+        <name>Producer and Receiver Roles</name>
+        <t>MARC separates the component that produces an assertion from components that validate, carry, project, receive, or evaluate it. A component can implement one or more of these roles.</t>
+        <t>A component claiming MARC producer conformance <bcp14>MUST</bcp14> use a documented method to derive each emitted capability, uncertainty, action, and confidence value. The method can use a model, policy engine, classifier, gateway, evaluator, orchestrator, or a combination of components. MARC does not standardize that method.</t>
+        <t>A component that only validates, carries, projects, displays, or evaluates MARC does not need to generate capability or confidence assessments. It must not be described as a producer merely because it processes a producer assertion.</t>
+        <t>MARC does not independently determine whether a request concerns safety, law, authorization, or local policy. The host environment supplies any such context. A receiver decides whether that context and the resulting assertion are acceptable under its own policy.</t>
+      </section>
+      <section anchor="sec-processing-stages">
+        <name>Processing Stages</name>
+        <t>A component claiming MARC producer conformance performs the following processing stages at each decision point:</t>
+        <ol>
+          <li>
+            <t>Compute a pre-decision capability estimate for the current request with currently available resources.</t>
+          </li>
+          <li>
+            <t>Attribute uncertainty across the source classes defined in this document.</t>
+          </li>
+          <li>
+            <t>Determine remediability and select exactly one primary action from the MARC primary action set.</t>
+          </li>
+          <li>
+            <t>Determine what the confidence band applies to by assigning confidence_target.</t>
+          </li>
+          <li>
+            <t>If the selected action yields a candidate answer, compute post-decision confidence for that answer.</t>
+          </li>
+          <li>
+            <t>Emit a MARC-Core record.</t>
+          </li>
+          <li>
+            <t>If uncertainty is exposed to a downstream system or end user, emit a MARC-Disclosure object or semantically equivalent disclosure.</t>
+          </li>
+        </ol>
+      </section>
+      <section anchor="sec-state-machine">
+        <name>State Machine</name>
+        <t>The following state machine is descriptive rather than a required implementation architecture:</t>
+        <artwork>REQUEST
+  -&gt; ASSESS
+  -&gt; ATTRIBUTE
+  -&gt; SELECT
+       -&gt; ANSWER     -&gt; CONFIDENCE -&gt; DISCLOSE
+       -&gt; CLARIFY    -&gt; DISCLOSE
+       -&gt; RETRIEVE   -&gt; ASSESS
+       -&gt; TOOL       -&gt; ASSESS
+       -&gt; DELIBERATE -&gt; ASSESS
+       -&gt; ABSTAIN    -&gt; DISCLOSE
+       -&gt; ESCALATE   -&gt; DISCLOSE</artwork>
+        <t>A MARC implementation <bcp14>SHOULD</bcp14> bound repeated transitions through RETRIEVE, TOOL, and DELIBERATE to limit latency, cost, and degenerate loops. A deployment claiming conformance <bcp14>SHOULD</bcp14> document the applicable loop bounds or termination criteria.</t>
+        <t>When MARC records are logged or exchanged across components, an implementation <bcp14>SHOULD</bcp14> use decision identifiers or an equivalent correlation mechanism to relate repeated decision points.</t>
+      </section>
+    </section>
+    
