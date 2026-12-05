@@ -64,6 +64,22 @@ def parse_ts_object(source: str, name: str) -> dict[str, str | int]:
     return result
 
 
+def allows_working_draft_revision(relative: Path, explicit: str) -> bool:
+    """Allow the unpublished next revision only in its review material."""
+
+    if explicit != "draft-c4tz-marc-04":
+        return False
+    if relative.parts and relative.parts[0] == "draft":
+        return True
+    return relative.as_posix() in {
+        ".github/workflows/test.yml",
+        "docs/ise-review-response-matrix.md",
+        "docs/ietf-128-hackathon-plan.md",
+        "tests/test_draft04_xml.py",
+        "tools/check_repository_consistency.py",
+    }
+
+
 def main() -> int:
     failures: list[str] = []
     spec = load_json(ROOT / "spec" / "marc-1.0.json")
@@ -113,16 +129,12 @@ def main() -> int:
             fail(str(error), failures)
             continue
         if observed != spec[spec_key]:
-            fail(f"TypeScript {object_name} differs from spec/marc-1.0.json", failures)
+            fail(f"TypeScript {object_name} differs from spec[spec_key]", failures)
 
     core = load_json(ROOT / "schemas" / "marc-core.schema.json")
     disclosure = load_json(ROOT / "schemas" / "marc-disclosure.schema.json")
-    strict_core = load_json(
-        ROOT / "schemas" / "strict" / "marc-core.strict.schema.json"
-    )
-    strict_disclosure = load_json(
-        ROOT / "schemas" / "strict" / "marc-disclosure.strict.schema.json"
-    )
+    strict_core = load_json(ROOT / "schemas" / "strict" / "marc-core.strict.schema.json")
+    strict_disclosure = load_json(ROOT / "schemas" / "strict" / "marc-disclosure.strict.schema.json")
 
     schema_checks = [
         (core["properties"]["marc_version"].get("const"), spec["marc_version"], "core version"),
@@ -140,11 +152,7 @@ def main() -> int:
             fail(f"Schema {label} differs from spec/marc-1.0.json", failures)
 
     for field, maximum in spec["reference_profile_limits"].items():
-        target = (
-            strict_disclosure["properties"][field]
-            if field == "recommended_next_step"
-            else strict_core["properties"][field]
-        )
+        target = strict_disclosure["properties"][field] if field == "recommended_next_step" else strict_core["properties"][field]
         if target.get("maxLength") != maximum:
             fail(f"Strict schema limit for {field} is not {maximum}", failures)
 
@@ -177,22 +185,17 @@ def main() -> int:
     for path in ROOT.rglob("*"):
         if not path.is_file() or ".git" in path.parts or path.suffix not in text_suffixes:
             continue
+        relative = path.relative_to(ROOT)
         content = path.read_text(encoding="utf-8")
         stale_draft = "draft-c4tz-marc-" + "02"
         if stale_draft in content:
-            fail(f"stale draft-02 reference in {path.relative_to(ROOT)}", failures)
+            fail(f"stale draft-02 reference in {relative}", failures)
         if path.name != "marc-1.0.json" and "draft-c4tz-marc" in content:
-            # Generic links are allowed, but explicit revisioned implementation text must use -03.
             for explicit in re.findall(r"draft-c4tz-marc-\d{2}", content):
-                if explicit != expected_draft:
-                    fail(
-                        f"unexpected draft revision {explicit} in {path.relative_to(ROOT)}",
-                        failures,
-                    )
+                if explicit != expected_draft and not allows_working_draft_revision(relative, explicit):
+                    fail(f"unexpected draft revision {explicit} in {relative}", failures)
 
-    issue_template = (
-        ROOT / ".github" / "ISSUE_TEMPLATE" / "specification-ambiguity.yml"
-    ).read_text(encoding="utf-8")
+    issue_template = (ROOT / ".github" / "ISSUE_TEMPLATE" / "specification-ambiguity.yml").read_text(encoding="utf-8")
     if expected_draft not in issue_template:
         fail("specification ambiguity template does not name the current draft", failures)
 

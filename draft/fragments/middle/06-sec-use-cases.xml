@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<section anchor="sec-use-cases">
+      <name>Use Cases</name>
+      <section anchor="sec-ambiguous-user-request">
+        <name>Ambiguous User Request</name>
+        <t>A user asks a question whose correct answer depends on an unspecified jurisdiction, time period, dataset, identity, or operational context. A MARC controller attributes the dominant uncertainty to ambiguity, selects CLARIFY, and exposes a short clarification request instead of silently guessing.</t>
+      </section>
+      <section anchor="sec-retrieval-augmented-answering">
+        <name>Retrieval-Augmented Answering</name>
+        <t>A system is asked for current information or domain-specific evidence not available in the base model context. A MARC controller attributes the dominant uncertainty to missing_evidence, selects RETRIEVE, and re-enters assessment after obtaining authoritative sources.</t>
+      </section>
+      <section anchor="sec-agent-tool-invocation">
+        <name>Agent Tool Invocation</name>
+        <t>An agent can answer directly, call a calculator, invoke a planner, query a database, or escalate. A MARC controller treats tool use as a controlled action rather than a default fallback. If tool invocation materially expands competence for the task, the controller selects TOOL; otherwise it may select ANSWER, CLARIFY, ABSTAIN, or ESCALATE depending on uncertainty attribution and remediability.</t>
+      </section>
+      <section anchor="sec-api-gateway-or-orchestration-layer">
+        <name>API Gateway or Orchestration Layer</name>
+        <t>An API gateway receives model output plus MARC-Core metadata. The gateway logs the full record for audit, but exposes only MARC-Disclosure fields to the user interface. This permits consistent user-facing uncertainty communication without exposing internal scoring details.</t>
+      </section>
+      <section anchor="sec-agent-to-agent-handoff">
+        <name>Agent-to-Agent Handoff</name>
+        <t>One agent transfers a task to another agent or service. MARC metadata can indicate why the transfer occurred, what uncertainty source drove the decision, what the confidence band applies to, and what next step is recommended. The receiving system can use this metadata for routing, prioritization, audit, or human review.</t>
+      </section>
+      <section anchor="sec-high-risk-domain-escalation">
+        <name>High-Risk Domain Escalation</name>
+        <t>In health, legal, financial, safety, or mental-health-related contexts, a system identifies a capability limit or safety constraint. A MARC controller selects ABSTAIN or ESCALATE and emits a disclosure that identifies the operational limit and the recommended next step.</t>
+      </section>
+    </section>
+    

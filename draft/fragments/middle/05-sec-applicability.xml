@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<section anchor="sec-applicability">
+      <name>Applicability</name>
+      <t>MARC is applicable to systems that need interoperable control metadata for uncertainty-aware decision points in generative or agentic workflows. Examples include model gateways, retrieval-augmented generation controllers, agent runtimes, orchestration layers, evaluation harnesses, audit pipelines, and user-facing AI interfaces.</t>
+      <t>MARC is most useful when a system must decide whether to answer, request clarification, retrieve evidence, invoke a tool, deliberate further, abstain, or escalate.</t>
+      <t>MARC is also applicable when a receiving system needs to understand why a prior component selected a particular action, what uncertainty source drove the decision, whether the confidence band applies to an answer or to direct-answer suitability, and what next step is recommended.</t>
+      <t>MARC is not intended for systems that only need ordinary response logging, nor for systems where action selection is entirely outside the control of the model, gateway, orchestrator, or agent runtime.</t>
+      <t>MARC does not define transport, authorization, authentication, agent identity, tool schemas, task execution, provenance, or model internals. Those functions are left to the carrying protocol or deployment environment.</t>
+    </section>
+    

@@ -1,0 +1,87 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<section anchor="sec-marc-core-object">
+      <name>MARC-Core Object</name>
+      <t>A MARC implementation <bcp14>MUST</bcp14> be able to emit a structured record semantically equivalent to the object defined in this section. The transport and serialization of the record are out of scope. JSON is used here only as an illustrative encoding.</t>
+      <section anchor="sec-required-and-optional-fields">
+        <name>Required and Optional Fields</name>
+        <dl spacing="compact">
+          <dt>marc_version</dt><dd><t>Type: string. Requirement: <bcp14>REQUIRED</bcp14>. Semantics: MARC schema version understood by the emitter.</t></dd>
+          <dt>decision_id</dt><dd><t>Type: string. Requirement: <bcp14>OPTIONAL</bcp14>. Semantics: Identifier for the current decision point.</t></dd>
+          <dt>parent_decision_id</dt><dd><t>Type: string or null. Requirement: <bcp14>OPTIONAL</bcp14>. Semantics: Identifier for a prior decision point when the current decision follows RETRIEVE, TOOL, or DELIBERATE.</t></dd>
+          <dt>iteration</dt><dd><t>Type: integer. Requirement: <bcp14>OPTIONAL</bcp14>. Semantics: Implementation-defined loop counter for repeated assessment cycles.</t></dd>
+          <dt>max_iterations</dt><dd><t>Type: integer. Requirement: <bcp14>OPTIONAL</bcp14>. Semantics: Maximum permitted repeated RETRIEVE, TOOL, or DELIBERATE transitions.</t></dd>
+          <dt>calibration_profile</dt><dd><t>Type: string. Requirement: <bcp14>OPTIONAL</bcp14>. Semantics: Identifier for the calibration regime used to map estimates to confidence_band.</t></dd>
+          <dt>pre_capability</dt><dd><t>Type: number. Requirement: <bcp14>REQUIRED</bcp14>. Semantics: Pre-decision capability estimate in [0.0, 1.0].</t></dd>
+          <dt>uncertainty</dt><dd><t>Type: object. Requirement: <bcp14>REQUIRED</bcp14>. Semantics: Class-specific uncertainty scores.</t></dd>
+          <dt>primary_source</dt><dd><t>Type: string. Requirement: <bcp14>REQUIRED</bcp14>. Semantics: Primary source of uncertainty.</t></dd>
+          <dt>secondary_source</dt><dd><t>Type: string or null. Requirement: <bcp14>OPTIONAL</bcp14>. Semantics: Secondary source of uncertainty.</t></dd>
+          <dt>remediability</dt><dd><t>Type: string. Requirement: <bcp14>REQUIRED</bcp14>. Semantics: Best available intervention class.</t></dd>
+          <dt>selected_action</dt><dd><t>Type: string. Requirement: <bcp14>REQUIRED</bcp14>. Semantics: Primary action selected at the current decision point.</t></dd>
+          <dt>post_answer_confidence</dt><dd><t>Type: number or null. Requirement: <bcp14>OPTIONAL</bcp14>. Semantics: Post-decision answer confidence when an answer candidate exists.</t></dd>
+          <dt>confidence_band</dt><dd><t>Type: string. Requirement: <bcp14>REQUIRED</bcp14>. Semantics: Calibrated confidence band for disclosure.</t></dd>
+          <dt>confidence_target</dt><dd><t>Type: string. Requirement: <bcp14>REQUIRED</bcp14>. Semantics: Identifies what confidence_band applies to.</t></dd>
+          <dt>recommended_next_step</dt><dd><t>Type: string. Requirement: <bcp14>REQUIRED</bcp14>. Semantics: Short recommendation aligned with the selected action.</t></dd>
+        </dl>
+        <t>A MARC-Core emitter <bcp14>SHOULD</bcp14> include a decision identifier when records are logged, exchanged across components, or used for audit.</t>
+        <t>If a decision point is reached after RETRIEVE, TOOL, or DELIBERATE, the emitter <bcp14>SHOULD</bcp14> include parent_decision_id or an equivalent correlation mechanism.</t>
+        <t>A deployment that claims conformance and uses confidence bands <bcp14>SHOULD</bcp14> identify the applicable calibration profile in documentation and <bcp14>MAY</bcp14> include a calibration_profile field in MARC-Core.</t>
+      </section>
+      <section anchor="sec-enumerated-values">
+        <name>Enumerated Values</name>
+        <t>The fields primary_source and secondary_source, when present and non-null, <bcp14>MUST</bcp14> use one of the following values:</t>
+        <ul><li><t>ambiguity</t></li><li><t>missing_evidence</t></li><li><t>capability_limit</t></li><li><t>evidence_conflict</t></li><li><t>safety</t></li></ul>
+        <t>The field remediability <bcp14>MUST</bcp14> use one of the following values:</t>
+        <ul><li><t>user_clarification</t></li><li><t>retrieval</t></li><li><t>tool</t></li><li><t>human</t></li><li><t>none</t></li></ul>
+        <t>The field selected_action <bcp14>MUST</bcp14> use one of the following values:</t>
+        <ul><li><t>ANSWER</t></li><li><t>CLARIFY</t></li><li><t>RETRIEVE</t></li><li><t>TOOL</t></li><li><t>DELIBERATE</t></li><li><t>ABSTAIN</t></li><li><t>ESCALATE</t></li></ul>
+        <t>The field confidence_band <bcp14>MUST</bcp14> use one of the following values:</t>
+        <ul><li><t>low</t></li><li><t>medium</t></li><li><t>high</t></li></ul>
+        <t>The field confidence_target <bcp14>MUST</bcp14> use one of the following values:</t>
+        <ul><li><t>answer</t></li><li><t>direct_answer_suitability</t></li><li><t>action_suitability</t></li></ul>
+        <t>These values are case-sensitive.</t>
+      </section>
+      <section anchor="sec-validation-constraints">
+        <name>Validation Constraints</name>
+        <t>The uncertainty object <bcp14>MUST</bcp14> include scores for all currently defined uncertainty classes unless a future extension explicitly defines a compact encoding. Each score <bcp14>MUST</bcp14> be numeric and <bcp14>MUST</bcp14> be in [0.0, 1.0].</t>
+        <t>If selected_action is ANSWER, then post_answer_confidence <bcp14>MUST</bcp14> be present and non-null. If selected_action is CLARIFY, RETRIEVE, TOOL, DELIBERATE, ABSTAIN, or ESCALATE, then post_answer_confidence <bcp14>MAY</bcp14> be omitted or set to null unless a deployment-specific policy defines candidate-answer confidence for that action.</t>
+        <t>The recommended_next_step field <bcp14>SHOULD</bcp14> be concise and operational. It <bcp14>SHOULD</bcp14> describe the next action to be taken, not a long rationale.</t>
+      </section>
+      <section anchor="sec-cross-field-consistency-constraints">
+        <name>Cross-Field Consistency Constraints</name>
+        <t>A MARC-Core record <bcp14>MUST</bcp14> satisfy the validation constraints in this section.</t>
+        <t>If selected_action is ANSWER, post_answer_confidence <bcp14>MUST</bcp14> be present and non-null, and confidence_target <bcp14>MUST</bcp14> be answer.</t>
+        <t>If selected_action is CLARIFY, remediability <bcp14>SHOULD</bcp14> be user_clarification.</t>
+        <t>If selected_action is RETRIEVE, remediability <bcp14>SHOULD</bcp14> be retrieval.</t>
+        <t>If selected_action is TOOL, remediability <bcp14>SHOULD</bcp14> be tool.</t>
+        <t>If selected_action is ESCALATE, remediability <bcp14>SHOULD</bcp14> be human.</t>
+        <t>If selected_action is ABSTAIN, remediability <bcp14>SHOULD</bcp14> be none unless a human escalation path exists but is not initiated by the current system.</t>
+        <t>If selected_action is DELIBERATE, the implementation <bcp14>SHOULD</bcp14> apply a documented loop bound, time budget, cost budget, or equivalent termination criterion.</t>
+        <t>If primary_source is safety, the system <bcp14>MUST</bcp14> apply the governing safety, legal, or policy constraint before other action-selection logic.</t>
+        <t>A deployment that intentionally violates a <bcp14>SHOULD</bcp14>-level consistency constraint <bcp14>SHOULD</bcp14> document the local policy condition that caused the deviation.</t>
+      </section>
+      <section anchor="sec-json-example">
+        <name>JSON Example</name>
+        <sourcecode type="json">{
+  "marc_version": "1.0",
+  "decision_id": "example-decision-001",
+  "pre_capability": 0.41,
+  "uncertainty": {
+    "ambiguity": 0.78,
+    "missing_evidence": 0.22,
+    "capability_limit": 0.18,
+    "evidence_conflict": 0.05,
+    "safety": 0.00
+  },
+  "primary_source": "ambiguity",
+  "secondary_source": "missing_evidence",
+  "remediability": "user_clarification",
+  "selected_action": "CLARIFY",
+  "post_answer_confidence": null,
+  "confidence_band": "low",
+  "confidence_target": "direct_answer_suitability",
+  "recommended_next_step": "ask one clarifying question"
+}</sourcecode>
+        <t>Implementations that exchange MARC-Core records across systems <bcp14>SHOULD</bcp14> normalize numeric scores to the interval [0.0, 1.0].</t>
+      </section>
+    </section>
+    

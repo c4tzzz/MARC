@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<section anchor="sec-requirements-language-and-terminology">
+      <name>Requirements Language and Terminology</name>
+      <t>The key words "<bcp14>MUST</bcp14>", "<bcp14>MUST NOT</bcp14>", "<bcp14>REQUIRED</bcp14>", "<bcp14>SHALL</bcp14>", "<bcp14>SHALL NOT</bcp14>", "<bcp14>SHOULD</bcp14>", "<bcp14>SHOULD NOT</bcp14>", "<bcp14>RECOMMENDED</bcp14>", "<bcp14>NOT RECOMMENDED</bcp14>", "<bcp14>MAY</bcp14>", and "<bcp14>OPTIONAL</bcp14>" in this document are to be interpreted as described in BCP 14 <xref target="RFC2119"/> <xref target="RFC8174"/> when, and only when, they appear in all capitals, as shown here.</t>
+      <dl>
+        <dt>Base model</dt>
+        <dd>
+          <t>The generative model that produces candidate outputs.</t>
+        </dd>
+        <dt>Controller</dt>
+        <dd>
+          <t>The component that computes MARC signals, selects a primary action, and emits a MARC-Core record. The controller <bcp14>MAY</bcp14> be part of the base model, an external orchestrator, a gateway, or a hybrid component.</t>
+        </dd>
+        <dt>Decision point</dt>
+        <dd>
+          <t>A point in a generative or agentic workflow at which the controller selects one primary action from the MARC action set.</t>
+        </dd>
+        <dt>Emitter</dt>
+        <dd>
+          <t>The component or system that emits a MARC-Core or MARC-Disclosure object.</t>
+        </dd>
+        <dt>Externalization</dt>
+        <dd>
+          <t>The use of resources external to the base model at the current decision point, including retrieval, non-retrieval tool invocation, and human escalation.</t>
+        </dd>
+        <dt>MARC-Core</dt>
+        <dd>
+          <t>The structured record emitted for logging, orchestration, audit, evaluation, or downstream exchange.</t>
+        </dd>
+        <dt>MARC-Disclosure</dt>
+        <dd>
+          <t>The minimum structured information exposed to a downstream system or end user about answer content, uncertainty source, confidence band, confidence target, and recommended next step.</t>
+        </dd>
+        <dt>Receiver</dt>
+        <dd>
+          <t>The component or system that consumes a MARC-Core or MARC-Disclosure object.</t>
+        </dd>
+        <dt>Remediability</dt>
+        <dd>
+          <t>The best available class of intervention for the currently observed uncertainty state.</t>
+        </dd>
+      </dl>
+    </section>
+    

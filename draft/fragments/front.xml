@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<front>
+    <title abbrev="MARC">MARC: A Control and Uncertainty Disclosure Profile for Generative Models and Agents</title>
+    <seriesInfo name="Internet-Draft" value="draft-c4tz-marc-04"/>
+    <author fullname="Anton Maurette" initials="A." surname="Maurette">
+      <address>
+        <postal>
+          <country>France</country>
+        </postal>
+        <email>c4tzzzz@proton.me</email>
+      </address>
+    </author>
+    <date year="2026" month="December" day="5"/>
+    <abstract>
+      <t>This document specifies MARC, an experimental, vendor-neutral profile for representing control and uncertainty assertions at decision points in generative and agentic systems. MARC defines a bounded action set, uncertainty-source attribution, confidence targets, a MARC-Core record, and a reduced MARC-Disclosure object.</t>
+      <t>A MARC record is a producer assertion. It does not establish that an action, confidence assessment, policy decision, authorization decision, or answer is correct. Receivers retain their own validation, policy, authorization, provenance, and safety controls.</t>
+      <t>The experiment evaluates whether independently developed components can preserve MARC field semantics and decision-object associations across implementation and protocol boundaries, and whether external evaluators can compare declared confidence with observed outcomes. MARC does not define transport, authorization, task execution, agent internals, or chain-of-thought disclosure.</t>
+    </abstract>
+  </front>
+  

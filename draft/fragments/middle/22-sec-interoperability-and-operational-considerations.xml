@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<section anchor="sec-interoperability-and-operational-considerations">
+      <name>Interoperability and Operational Considerations</name>
+      <t>MARC is implementation-agnostic. Interoperability is achieved when distinct systems preserve the semantics of the action set, uncertainty taxonomy, remediability values, confidence-band meanings, confidence-target meanings, and disclosure projection, even if internal scoring methods differ.</t>
+      <t>Deployments that exchange MARC-Core records <bcp14>SHOULD</bcp14> document local extensions, confidence-band thresholds, score normalization practices, and any task-family-specific calibration regime.</t>
+      <t>If the base model, retrieval stack, tool availability, or safety policy changes materially, implementations <bcp14>SHOULD</bcp14> re-evaluate calibration and action-selection performance before continuing to claim operational equivalence.</t>
+      <t>If presentation-layer wording, ranking, or visual design changes materially, deployments <bcp14>SHOULD</bcp14> also re-evaluate user behavior effects, including reliance, clarification compliance, and escalation uptake, because these properties can shift even when the underlying model is unchanged.</t>
+      <t>MARC records <bcp14>SHOULD</bcp14> be treated as control metadata, not as authoritative proof that an answer is correct. Downstream systems <bcp14>SHOULD</bcp14> continue to apply ordinary validation, authorization, provenance, and safety controls.</t>
+      <t>An interoperability report should identify separately: structural validation, version processing, carrier-object association, external policy or authorization results, disclosure routing, and observed producer behavior. A successful result in one category must not be reported as proof of the others.</t>
+    </section>
+  

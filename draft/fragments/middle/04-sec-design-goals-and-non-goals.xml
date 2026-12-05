@@ -1,0 +1,82 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<section anchor="sec-design-goals-and-non-goals">
+      <name>Design Goals and Non-Goals</name>
+      <section anchor="sec-design-goals">
+        <name>Design Goals</name>
+        <t>MARC has the following design goals:</t>
+        <ul>
+          <li>
+            <t>Define a small, interoperable set of control and uncertainty-disclosure metadata that can be exchanged across orchestration layers, agent runtimes, evaluation systems, and audit pipelines.</t>
+          </li>
+          <li>
+            <t>Separate monitoring, uncertainty attribution, action selection, confidence targeting, and disclosure.</t>
+          </li>
+          <li>
+            <t>Support calibrated user-facing uncertainty communication without requiring exposure of chain-of-thought or raw internal reasoning.</t>
+          </li>
+          <li>
+            <t>Permit heterogeneous implementations while preserving common action semantics.</t>
+          </li>
+          <li>
+            <t>Reduce harmful overreliance, false reassurance, unnecessary externalization, and anthropomorphic interpretation in user-facing AI systems.</t>
+          </li>
+          <li>
+            <t>Provide metadata that can be carried by other protocols, APIs, or agent communication frameworks without defining those protocols itself.</t>
+          </li>
+          <li>
+            <t>Provide validation constraints and test vectors that make MARC records mechanically checkable where a JSON encoding is used.</t>
+          </li>
+        </ul>
+      </section>
+      <section anchor="sec-non-goals">
+        <name>Non-Goals</name>
+        <t>MARC does not define a transport protocol, model architecture, benchmark, training recipe, agent-discovery mechanism, authorization framework, authentication framework, provenance framework, tool schema language, or task-execution protocol.</t>
+        <t>MARC does not attempt to standardize model internals, machine cognition, consciousness, sentience, personality, or social behavior. It specifies external control semantics and structured disclosure behavior only.</t>
+        <t>MARC is not a framework for synthetic personality design or persuasive optimization. Work on personality measurement in LLMs <xref target="SERAPIO2025"/> and conversational persuasion risks <xref target="SALVI2025"/> is relevant background, but these topics are explicitly out of scope here.</t>
+        <t>This experiment does not define a media type, wire protocol, or IANA registry. It uses the facilities of the carrying protocol or deployment environment.</t>
+      </section>
+      <section anchor="sec-experimental-scope-and-objectives">
+        <name>Experimental Scope and Objectives</name>
+        <t>This section describes the experiment and does not add conformance requirements. The conformance classes remain those defined in <xref target="sec-conformance"/>. The experiment separates semantic interoperability from behavioral performance and the effects of disclosure on users.</t>
+        <section anchor="sec-experimental-interoperability">
+          <name>Semantic Interoperability</name>
+          <t>The interoperability experiment examines whether independently developed components can:</t>
+          <ul>
+            <li>
+              <t>parse records and agree on acceptance or rejection under the same declared requirements, while distinguishing violations of mandatory requirements from deviations from recommendations or local policies;</t>
+            </li>
+            <li>
+              <t>preserve selected-action, uncertainty-source, remediability, confidence-band, confidence-target, and recommended-next-step semantics across component boundaries;</t>
+            </li>
+            <li>
+              <t>project MARC-Core into MARC-Disclosure using the mapping in <xref target="sec-projection-from-marc-core"/> or a documented deployment-specific mapping; and</t>
+            </li>
+            <li>
+              <t>preserve the association of each record or disclosure with its intended decision point, message, answer, or artifact throughout a workflow.</t>
+            </li>
+          </ul>
+          <t>A useful experiment exchanges a fixed set of records between separately developed producers and consumers, checks the recovered fields and their associations, and compares the results with the documented expectations. Validation can use the examples in <xref target="appendix-validation-test-vectors"/> and additional cases derived from the normative requirements. The examples and reference schemas are aids, not replacements for those requirements.</t>
+          <t>For a lifecycle experiment, distinct clarification, retrieval, and final-answer disclosures can be associated with distinct carrier objects. The receiver checks both the disclosure contents and which object each disclosure describes. The carrier mapping documents how correlations and, where applicable, updates, duplicate deliveries, ordering, or replay are handled. Byte-for-byte delivery alone cannot show that a confidence band remains associated with the correct answer.</t>
+          <t>Passing a finite set of vectors demonstrates agreement on those cases; it does not establish complete conformance. Reports distinguish independently developed implementations from implementations maintained together or sharing validation logic.</t>
+        </section>
+        <section anchor="sec-experimental-operational-evaluation">
+          <name>Operational Evaluation</name>
+          <t>Operational experiments examine action-selection quality, uncertainty-source attribution, confidence-target assignment, confidence-band calibration, unnecessary retrieval or tool use, inappropriate abstention or escalation, loop termination, and user comprehension. <xref target="appendix-evaluation-considerations"/> provides evaluation guidance.</t>
+          <t>Meaningful comparisons identify the task family, model and controller versions, available tools and evidence, policy constraints, calibration regime, and comparison baseline. Metrics, datasets, labeling procedures, and success criteria are specified before interpreting the results. Where practical, a baseline holds these conditions constant while varying the use of MARC metadata or its presentation.</t>
+          <t>The experiment does not require different models to produce identical scores, actions, or confidence bands for the same input. A shared label such as high does not establish a common accuracy rate across deployments. Comparing confidence bands requires the target, task context, thresholds, and calibration evidence; the vocabulary alone does not provide that evidence.</t>
+        </section>
+        <section anchor="sec-experimental-reporting">
+          <name>Reporting and Assessment</name>
+          <t>To make results reproducible, experiment reports can include the draft revision, implementation versions and development provenance, functions and conformance classes tested, carrier versions and mappings, test inputs, expected and observed results, recommendation-level deviations, and known limitations. For behavioral measurements, reports can also include sample sizes, uncertainty in the measurements, the baseline, and adverse outcomes. Shared material is subject to the privacy considerations in <xref target="sec-privacy-considerations"/>.</t>
+          <t>Evidence supporting semantic interoperability consists of agreement on the specified field meanings and mandatory validation outcomes for the tested cases, preservation of object associations, and correct recovery of mapped disclosures. Different diagnostic wording is not itself a failure. Disagreements, lost associations, undocumented transformations, or incompatible confidence interpretations identify implementation defects or specification issues for investigation.</t>
+          <t>Operational benefit remains a separate empirical question. Successful metadata exchange does not demonstrate better action selection or safer user reliance. Negative or inconclusive results are useful: they can motivate clarification, revision, a narrower scope, or discontinuation of an experimental use. The document does not prescribe a completion date, a universal performance threshold, or an automatic transition to standardization.</t>
+        </section>
+        <section anchor="sec-experimental-limits">
+          <name>Limits of the Experiment</name>
+          <t>Structural validation can check required fields, value ranges, enumerations, and mechanically checkable cross-field constraints. It cannot establish that the underlying capability estimate, uncertainty attribution, action selection, confidence band, or recommended next step is empirically correct.</t>
+          <t>Behavioral requirements, calibration, effective policy enforcement, and appropriate use require evidence beyond record validation. Neither a valid record nor a passing interoperability test demonstrates that a deployment is accurate, calibrated, safe, unbiased, or appropriate for a particular task.</t>
+          <t>A validator, projection library, or receiver can exercise part of MARC without implementing a complete controller. Reports identify that scope and do not equate a partial component with conformance to all MARC-Core or MARC-Disclosure requirements.</t>
+        </section>
+      </section>
+    </section>
+    

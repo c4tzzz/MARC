@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<section anchor="sec-conformance">
+      <name>Conformance</name>
+      <t>Conformance to MARC is a claim about structural and semantic behavior. It is not, by itself, a claim that a model is accurate, calibrated, safe, or suitable for a particular deployment.</t>
+      <section anchor="sec-minimum-viable-conformance">
+        <name>Minimum Viable Conformance</name>
+        <t>A MARC-Core Producer <bcp14>MUST</bcp14> satisfy all of the following requirements:</t>
+        <ul>
+          <li><t>emit the required MARC-Core fields at each MARC decision point;</t></li>
+          <li><t>preserve the canonical enumerations and case-sensitive values defined in this document;</t></li>
+          <li><t>emit exactly one selected_action for each decision point;</t></li>
+          <li><t>identify exactly one primary_source and not use none as a MARC 1.0 uncertainty source;</t></li>
+          <li><t>represent all numeric scores in the interval [0.0, 1.0] when numeric scores are used;</t></li>
+          <li><t>keep pre_capability distinct from post_answer_confidence;</t></li>
+          <li><t>emit non-null post_answer_confidence when selected_action is ANSWER;</t></li>
+          <li><t>emit confidence_target and preserve its semantics;</t></li>
+          <li><t>document confidence-band thresholds and whether they vary by task family, action type, risk tier, or deployment context;</t></li>
+          <li><t>define loop bounds or termination criteria for repeated RETRIEVE, TOOL, and DELIBERATE transitions;</t></li>
+          <li><t>satisfy the cross-field consistency constraints defined in this document; and</t></li>
+          <li><t>preserve required-field semantics when private extensions are present.</t></li>
+        </ul>
+        <t>A MARC-Disclosure Projector <bcp14>MUST</bcp14> project, or otherwise provide semantically equivalent values for, answer, confidence_band, confidence_target, uncertainty_source, and recommended_next_step. It <bcp14>MUST</bcp14> preserve the canonical three-band confidence semantics and <bcp14>MUST NOT</bcp14> require exposure of chain-of-thought, hidden prompts, or raw internal rationales.</t>
+        <t>A minimal MARC-Carrying conformant embedding <bcp14>MUST</bcp14> preserve MARC-Core or MARC-Disclosure semantics when MARC fields are transported inside another protocol, envelope, API, or event stream. The embedding <bcp14>MUST</bcp14> document any field renaming, omission, or transformation needed to recover the MARC semantics.</t>
+      </section>
+      <section anchor="sec-conformance-classes">
+        <name>Conformance Classes</name>
+        <t>MARC defines role-specific conformance so that a component does not need to originate confidence assessments merely to validate, carry, or receive them.</t>
+        <dl>
+          <dt>MARC-Core Producer</dt><dd><t>Emits MARC-Core records, follows the producer responsibilities and decision-policy requirements, and documents the method and context used to derive emitted values.</t></dd>
+          <dt>MARC Validator</dt><dd><t>Checks the machine-expressible structural and cross-field requirements for a supported MARC version and distinguishes hard errors from recommendation-level diagnostics.</t></dd>
+          <dt>MARC-Disclosure Projector</dt><dd><t>Produces MARC-Disclosure from a valid source assertion while omitting internal numeric values by default and preserving the defined disclosure semantics.</t></dd>
+          <dt>MARC Receiver</dt><dd><t>Applies the receiver-processing rules, separates MARC validity from policy and authorization, and does not act on unsupported semantics.</t></dd>
+          <dt>MARC-Carrying Embedding</dt><dd><t>Preserves MARC semantics and association with the intended decision, message, result, or artifact when carried by another protocol or envelope.</t></dd>
+        </dl>
+        <t>A component can claim more than one class. Claims must identify the supported MARC version, encoding, validation profile, implemented functions, and known deviations.</t>
+        <t>A deployment claiming producer conformance <bcp14>SHOULD</bcp14> document score normalization, confidence-band thresholds, calibration context, loop bounds, private extensions, trust context, external policy inputs, and protocol-specific mappings.</t>
+      </section>
+    </section>
+    

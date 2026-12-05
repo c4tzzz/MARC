@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<section anchor="sec-versioning-and-extension-rules">
+      <name>Versioning and Extension Rules</name>
+      <t>The marc_version field identifies the MARC schema version understood by the emitter. This document defines version 1.0.</t>
+      <t>Implementations <bcp14>SHOULD</bcp14> treat a change in the major version component as potentially incompatible. Implementations <bcp14>MAY</bcp14> treat a change in the minor version component as compatible if required fields and enumerated values used by the receiver retain their defined semantics.</t>
+      <t>Implementations <bcp14>MAY</bcp14> add private fields. Private extension keys <bcp14>SHOULD</bcp14> use a distinct prefix such as x_ to avoid collision with future MARC versions.</t>
+      <t>Consumers that do not recognize an extension field <bcp14>SHOULD</bcp14> ignore it unless a local policy requires strict validation. Extensions <bcp14>MUST NOT</bcp14> change the semantics of the required fields defined in this document.</t>
+      <t>Protocol-specific mappings can be evaluated as part of the experiment. This document does not allocate names or establish registries for those mappings.</t>
+    </section>
+    

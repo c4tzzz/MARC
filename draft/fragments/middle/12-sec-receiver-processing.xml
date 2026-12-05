@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<section anchor="sec-receiver-processing">
+      <name>Receiver Processing</name>
+      <t>A receiver <bcp14>MUST</bcp14> distinguish structural validity, version support, local policy compliance, authorization, and empirical correctness. Success at one layer does not imply success at another.</t>
+      <t>A receiver <bcp14>MUST</bcp14> validate the MARC version and required structure before using MARC fields for routing, automation, escalation, or disclosure. An invalid MARC object <bcp14>MUST NOT</bcp14> be passed to policy or authorization processing as a valid assertion.</t>
+      <t>A receiver that does not support the major version in marc_version <bcp14>MUST NOT</bcp14> interpret the object using MARC 1.0 semantics. It <bcp14>MAY</bcp14> reject the object or forward it opaquely when the carrying protocol permits, but it <bcp14>MUST NOT</bcp14> act on unrecognized semantics.</t>
+      <t>The absence of MARC metadata does not imply high confidence, low confidence, policy compliance, or the absence of uncertainty. It indicates only that no supported MARC assertion was available at that location.</t>
+      <t>When a receiver rejects or annotates a valid MARC assertion because of external policy or authorization, it <bcp14>SHOULD</bcp14> preserve the original assertion and record the external decision separately. It <bcp14>MUST NOT</bcp14> silently rewrite the producer action in a way that obscures what was originally asserted.</t>
+      <t>Unknown private extension fields are processed according to the extension rules in this document. Unknown canonical enumeration values are not private extensions and make the corresponding MARC 1.0 object invalid.</t>
+    </section>
+    

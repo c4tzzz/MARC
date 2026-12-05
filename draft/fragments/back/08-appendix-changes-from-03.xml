@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<section anchor="appendix-changes-from-03" removeInRFC="true">
+      <name>Changes from -03</name>
+      <t>This section is to be removed before publishing as an RFC.</t>
+      <ul><li><t>uses the author's real name and removes the pseudonymous organization field;</t></li><li><t>shortens the Abstract and Introduction and centers the experiment on decision-point assertions;</t></li><li><t>separates producer, validator, projector, receiver, and carrier conformance roles;</t></li><li><t>requires a documented producer method and clarifies that MARC does not infer safety or authorization;</t></li><li><t>adds explicit receiver processing for invalid objects, unsupported versions, absent metadata, and external policy rejection;</t></li><li><t>strengthens authenticated-integrity requirements across trust boundaries and discusses detached object protection;</t></li><li><t>makes the JSON Schemas normative for machine-expressible JSON structure while leaving semantic requirements in prose;</t></li><li><t>documents the external Control &amp; Enforcement Plane integration using Receipt-v1; and</t></li><li><t>clarifies that external policy and authorization remain authoritative and that rejected producer assertions are preserved.</t></li></ul>
+    </section>
+    

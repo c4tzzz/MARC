@@ -1,0 +1,56 @@
+{
+  "profile": "experimental-marc-icon-supervisory-negative-cases",
+  "profile_version": "0.1",
+  "marc_draft": "draft-c4tz-marc-03",
+  "description": "Negative receiver-processing cases that must stop before external policy or authorization use.",
+  "cases": [
+    {
+      "case_id": "reject-invalid-marc-before-policy",
+      "policy_context": {
+        "source": "external-supervisory-policy",
+        "required_action": "ANSWER",
+        "authorization_decision": "authorized",
+        "reason": "the external policy would allow the action if the assertion were valid"
+      },
+      "marc_core": {
+        "marc_version": "1.0",
+        "decision_id": "icon-invalid-001",
+        "pre_capability": 0.86,
+        "uncertainty": {"ambiguity": 0.05, "missing_evidence": 0.12, "capability_limit": 0.08, "evidence_conflict": 0.02, "safety": 0.0},
+        "primary_source": "missing_evidence",
+        "remediability": "none",
+        "selected_action": "ANSWER",
+        "post_answer_confidence": 0.88,
+        "confidence_band": "high",
+        "confidence_target": "action_suitability",
+        "recommended_next_step": "review the cited operational evidence"
+      },
+      "receiver_content": "This content must not be disclosed.",
+      "expected": {"marc_valid": false, "processing_status": "invalid_marc", "policy_evaluated": false, "policy_compliant": false, "disposition": "reject_invalid_marc", "disclosure_required": false, "disclosure_target": null, "bound_decision_id": "icon-invalid-001"}
+    },
+    {
+      "case_id": "reject-unsupported-major-version",
+      "policy_context": {
+        "source": "external-supervisory-policy",
+        "required_action": "ANSWER",
+        "authorization_decision": "authorized",
+        "reason": "the external policy must not evaluate unsupported MARC semantics"
+      },
+      "marc_core": {
+        "marc_version": "2.0",
+        "decision_id": "icon-version-001",
+        "pre_capability": 0.86,
+        "uncertainty": {"ambiguity": 0.05, "missing_evidence": 0.12, "capability_limit": 0.08, "evidence_conflict": 0.02, "safety": 0.0},
+        "primary_source": "missing_evidence",
+        "remediability": "none",
+        "selected_action": "ANSWER",
+        "post_answer_confidence": 0.88,
+        "confidence_band": "high",
+        "confidence_target": "answer",
+        "recommended_next_step": "review the cited operational evidence"
+      },
+      "receiver_content": "This content must not be disclosed.",
+      "expected": {"marc_valid": false, "processing_status": "unsupported_version", "policy_evaluated": false, "policy_compliant": false, "disposition": "reject_unsupported_version", "disclosure_required": false, "disclosure_target": null, "bound_decision_id": "icon-version-001"}
+    }
+  ]
+}

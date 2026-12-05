@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<section anchor="sec-problem-statement">
+      <name>Problem Statement</name>
+      <t>Generative and agentic systems lack a common, implementation-neutral way to represent the control state associated with uncertainty-aware action selection. In particular, downstream systems often cannot distinguish between the following situations:</t>
+      <ul>
+        <li>
+          <t>the request is ambiguous and user clarification is the best next action;</t>
+        </li>
+        <li>
+          <t>current evidence is missing, inaccessible, insufficient, or stale, and retrieval would likely help;</t>
+        </li>
+        <li>
+          <t>the system lacks competence for the task even after available resources are considered;</t>
+        </li>
+        <li>
+          <t>available evidence is materially inconsistent and should be reconciled or escalated;</t>
+        </li>
+        <li>
+          <t>a safety, legal, or policy constraint limits execution or disclosure; or</t>
+        </li>
+        <li>
+          <t>a candidate answer has been produced, but its confidence should be disclosed with a calibrated band rather than a fine-grained score.</t>
+        </li>
+      </ul>
+      <t>Without a shared representation, one system's refusal, tool call, confidence label, or escalation hint may be opaque to another system. This weakens auditability, makes evaluation brittle, and can create inconsistent user experiences across otherwise similar deployments.</t>
+      <t>MARC addresses this problem by defining interoperable metadata for:</t>
+      <ul>
+        <li>
+          <t>pre-decision capability assessment;</t>
+        </li>
+        <li>
+          <t>uncertainty-source attribution;</t>
+        </li>
+        <li>
+          <t>remediability of the uncertainty state;</t>
+        </li>
+        <li>
+          <t>selected primary action;</t>
+        </li>
+        <li>
+          <t>post-decision answer confidence when an answer candidate exists;</t>
+        </li>
+        <li>
+          <t>confidence-target semantics; and</t>
+        </li>
+        <li>
+          <t>a minimal disclosure profile suitable for user interfaces or downstream consumers.</t>
+        </li>
+      </ul>
+      <t>MARC intentionally limits itself to externally observable semantics. It does not require disclosure of chain-of-thought, hidden prompts, raw internal activations, training data, or model architecture.</t>
+    </section>
+    
